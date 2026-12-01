@@ -4,7 +4,7 @@
   as Content Creation), About goes to Dan's story on the homepage, and Contact
   scrolls to the contact form at the bottom of the current page. Add Tech
   Consulting here when that page launches. On phones the page links sit
-  behind a Menu button.
+  behind a menu (three-line) button.
 {%- endcomment -%}
 {%- assign contact_pages = "/,/coaching/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
 {%- if contact_pages contains page.url -%}{%- assign contact_href = "#contact" -%}{%- else -%}{%- assign contact_href = "/#contact" -%}{%- endif -%}
@@ -17,7 +17,7 @@
     </a>
 
     <nav class="site-nav" aria-label="Main" data-nav>
-      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>Menu</button>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-nav-toggle><svg class="site-nav__icon site-nav__icon--open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="site-nav__icon site-nav__icon--close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="site-nav__menu" id="site-menu">
         <a class="site-nav__link" href="{{ '/coaching/' | relative_url }}"{% if page.url contains '/coaching/' %} aria-current="page"{% endif %}>Coaching</a>
         <a class="site-nav__link" href="{{ '/content-creation/' | relative_url }}"{% if page.url contains '/content-creation/' or page.url contains '/media-kit/' %} aria-current="page"{% endif %}>Content Creation</a>
@@ -36,7 +36,7 @@
     function set(open) {
       nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "Close" : "Menu";
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
     }
     toggle.addEventListener("click", function () { set(!nav.classList.contains("is-open")); });
     nav.querySelectorAll(".site-nav__link").forEach(function (a) {

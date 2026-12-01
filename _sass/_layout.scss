@@ -89,15 +89,28 @@
 // Menu button, shown only on small screens.
 .site-nav__toggle {
   display: none;
-  min-height: 40px;
-  padding: 0.4rem 0.25rem;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   color: var(--text);
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
   background: none;
   border: 0;
   cursor: pointer;
+}
+
+.site-nav__icon--close,
+.site-nav.is-open .site-nav__icon--open {
+  display: none;
+}
+
+.site-nav.is-open .site-nav__icon--close {
+  display: block;
+}
+
+.wordmark__text {
+  white-space: nowrap;
 }
 
 .site-nav__toggle:hover {
@@ -113,7 +126,6 @@
 
   .site-nav__toggle {
     display: inline-flex;
-    align-items: center;
   }
 
   .site-nav__menu {
@@ -151,9 +163,26 @@
   }
 }
 
-@media (max-width: 380px) {
-  .site-nav {
+@media (max-width: 420px) {
+  .site-header__inner {
     gap: 0.5rem;
+  }
+
+  .site-nav {
+    gap: 0.25rem;
+  }
+
+  .wordmark {
+    gap: 0.45rem;
+  }
+
+  .wordmark__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .wordmark__text {
+    font-size: 1rem;
   }
 }
 
