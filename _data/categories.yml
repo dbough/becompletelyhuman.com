@@ -17,7 +17,7 @@
 - name: Coaching
   icon: heart-handshake
   description: >-
-    Life coaching for anyone looking to grow. We'll partner with you, be your
+    Life coaching for anyone looking to grow. I'll partner with you, be your
     biggest supporter and fan, and help you get where you want to go.
   link: /coaching/
   link_label: Learn more
@@ -26,9 +26,9 @@
   icon: laptop
   description: >-
     Twenty-plus years in tech, from support and networks to software and
-    engineering leadership, put to work for you and your business. We help
-    you save time and money with technology, including AI, and often with
-    the tools you already use.
+    engineering leadership, put to work for you and your business. You know
+    your business, I know the tech. I help you save time and money,
+    including with AI and the tools you already use.
   link:
   link_label:
 
@@ -36,7 +36,6 @@
   icon: video
   description: >-
     Reach more people. Videos and short-form content for brands that want
-    to get in front of the audience we're building. Made by a real person,
-    mistakes included.
+    to get in front of the audience I'm building. Made by a real person.
   link: /content-creation/
   link_label: Learn more

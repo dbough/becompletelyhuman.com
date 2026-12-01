@@ -25,6 +25,11 @@
     padding-block: 1.5rem;
   }
 
+  .pillar .hero--fold {
+    display: block;
+    min-height: 0;
+  }
+
   .section--band {
     border: 0;
   }

@@ -9,7 +9,7 @@ permalink: /media-kit/
 {%- assign kit = site.data.mediakit -%}
 <div class="pillar">
 
-  <section class="hero hero--kit" aria-labelledby="hero-title">
+  <section class="hero hero--kit hero--fold" aria-labelledby="hero-title">
     <div class="container hero__inner kit__intro">
       <img class="kit__photo" src="{{ '/assets/img/dan-headshot.jpg' | relative_url }}" alt="{{ kit.name }}" width="640" height="640">
       <div class="kit__intro-text">
@@ -19,6 +19,11 @@ permalink: /media-kit/
         <p class="hero__lede">{{ kit.bio }}</p>
         <p class="kit__download no-print"><a href="{{ '/assets/Dan-Bough-Media-Kit.pdf' | relative_url }}" download>Download the one-page PDF</a></p>
       </div>
+    </div>
+  </section>
+
+  <section class="section kit__stats" aria-label="Highlights">
+    <div class="container">
       {% include kit-highlights.html kit=kit %}
     </div>
   </section>
