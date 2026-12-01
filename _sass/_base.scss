@@ -6,6 +6,8 @@
 
 html {
   scroll-behavior: smooth;
+  // Anchor jumps land below the sticky header instead of under it.
+  scroll-padding-top: 68px;
   -webkit-text-size-adjust: 100%;
 }
 

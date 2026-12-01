@@ -88,115 +88,12 @@
   </div>
 </section>
 
-<section class="section" id="contact" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="contact">
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title">Say hello.</h2>
-      <p>
-        Need help with something, want to work together, or just curious what
-        I'm up to? Send a message below, email me directly, or
-        <a href="https://calendly.com/danbough/30-minutes">grab a time to talk</a>.
-      </p>
-
-      {%- if site.contact_form %}
-      <div class="contact__form" data-form-view>
-        <form action="{{ site.contact_form }}" method="POST" data-contact-form>
-          <input type="hidden" name="_subject" value="Completely Human: new message">
-          <div class="form-honeypot" aria-hidden="true">
-            <label for="c-gotcha">Leave this empty</label>
-            <input id="c-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="c-name">Your name</label>
-              <input id="c-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="form-field">
-              <label for="c-email">Email</label>
-              <input id="c-email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="form-field form-field--full">
-              <label for="c-topic">What can I help with?</label>
-              <select id="c-topic" name="topic">
-                <option>Coaching</option>
-                <option>Tech Consulting</option>
-                <option>Content Creation</option>
-                <option selected>Something else</option>
-              </select>
-            </div>
-            <div class="form-field form-field--full">
-              <label for="c-message">Message</label>
-              <textarea id="c-message" name="message" required></textarea>
-            </div>
-          </div>
-
-          <button class="btn btn--primary btn--large btn--block" type="submit">Send message</button>
-          <p class="contact__status" role="status" aria-live="polite" data-status></p>
-        </form>
-      </div>
-      <div class="contact__thanks" data-thanks-view hidden>
-        <h3>Thanks, message sent.</h3>
-        <p>I'll get back to you soon.</p>
-      </div>
-      <p class="contact__address">Prefer email? <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-      {%- else %}
-      <a class="btn btn--primary btn--large" href="mailto:{{ site.email }}">Send an email</a>
-      <p class="contact__address">or copy it: <span>{{ site.email }}</span></p>
-      {%- endif %}
-    </div>
-  </div>
-</section>
-
-{%- if site.contact_form %}
-<script>
-  /* Contact form: posts to Formspree without leaving the page. Without JS
-     it submits normally. */
-  (function () {
-    var form = document.querySelector("[data-contact-form]");
-    if (!form) return;
-    var status = form.querySelector("[data-status]");
-    var formView = document.querySelector(".contact [data-form-view]");
-    var thanksView = document.querySelector(".contact [data-thanks-view]");
-    var btn = form.querySelector("button[type=submit]");
-
-    /* Links from other pages can preselect the topic: /?topic=Content+Creation#contact */
-    var topic = new URLSearchParams(window.location.search).get("topic");
-    var select = form.querySelector("#c-topic");
-    if (topic && select) {
-      for (var i = 0; i < select.options.length; i++) {
-        if (select.options[i].text.toLowerCase() === topic.toLowerCase()) {
-          select.selectedIndex = i;
-          break;
-        }
-      }
-    }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      status.textContent = "";
-      status.classList.remove("contact__status--error");
-      btn.disabled = true;
-      btn.textContent = "Sending…";
-
-      fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
-      }).then(function (res) {
-        if (!res.ok) throw new Error("bad response");
-        form.reset();
-        formView.hidden = true;
-        thanksView.hidden = false;
-      }).catch(function () {
-        status.textContent = "Something went wrong sending that. Try again, or email {{ site.email }}.";
-        status.classList.add("contact__status--error");
-      }).finally(function () {
-        btn.disabled = false;
-        btn.textContent = "Send message";
-      });
-    });
-  })();
-</script>
-{%- endif %}
+{%- capture contact_text -%}
+Need help with something, want to work together, or just curious what
+I'm up to? Send a message below, email me directly, or
+<a href="https://calendly.com/danbough/30-minutes">grab a time to talk</a>.
+{%- endcapture -%}
+{% include contact-form.html
+   eyebrow="Contact"
+   title="Say hello."
+   text=contact_text %}

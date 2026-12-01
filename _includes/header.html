@@ -1,9 +1,14 @@
 {%- comment -%}
-  On the homepage the nav jumps to sections on the same page. On any other
-  page it goes back to the homepage section instead.
+  Page-based nav (Dan, 2026-12-01): every link means the same thing on every
+  page. Coaching and Content Creation go to their pages (the media kit counts
+  as Content Creation), About goes to Dan's story on the homepage, and Contact
+  scrolls to the contact form at the bottom of the current page. Add Tech
+  Consulting here when that page launches. On phones the page links sit
+  behind a Menu button.
 {%- endcomment -%}
-{%- assign nav_prefix = "" -%}
-{%- unless page.url == "/" -%}{%- assign nav_prefix = "/" -%}{%- endunless -%}
+{%- assign contact_pages = "/,/coaching/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
+{%- if contact_pages contains page.url -%}{%- assign contact_href = "#contact" -%}{%- else -%}{%- assign contact_href = "/#contact" -%}{%- endif -%}
+{%- if page.url == "/" -%}{%- assign about_href = "#why" -%}{%- else -%}{%- assign about_href = "/#why" -%}{%- endif -%}
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
@@ -11,10 +16,32 @@
       <span class="wordmark__text" aria-hidden="true"><span class="glyph glyph--c"></span>ompletely <span><span class="glyph glyph--h"></span>uman</span></span>
     </a>
 
-    <nav class="site-nav" aria-label="Main">
-      <a class="site-nav__link" href="{{ nav_prefix }}#what">How I can help</a>
-      <a class="site-nav__link" href="{{ nav_prefix }}#why">Why</a>
-      <a class="btn btn--outline btn--small" href="{{ nav_prefix }}#contact">Contact</a>
+    <nav class="site-nav" aria-label="Main" data-nav>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>Menu</button>
+      <div class="site-nav__menu" id="site-menu">
+        <a class="site-nav__link" href="{{ '/coaching/' | relative_url }}"{% if page.url contains '/coaching/' %} aria-current="page"{% endif %}>Coaching</a>
+        <a class="site-nav__link" href="{{ '/content-creation/' | relative_url }}"{% if page.url contains '/content-creation/' or page.url contains '/media-kit/' %} aria-current="page"{% endif %}>Content Creation</a>
+        <a class="site-nav__link" href="{{ about_href }}">About</a>
+      </div>
+      <a class="btn btn--outline btn--small" href="{{ contact_href }}">Contact</a>
     </nav>
   </div>
 </header>
+<script>
+  /* Phone menu: the Menu button shows and hides the page links. */
+  (function () {
+    var nav = document.querySelector("[data-nav]");
+    var toggle = nav && nav.querySelector("[data-nav-toggle]");
+    if (!toggle) return;
+    function set(open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    }
+    toggle.addEventListener("click", function () { set(!nav.classList.contains("is-open")); });
+    nav.querySelectorAll(".site-nav__link").forEach(function (a) {
+      a.addEventListener("click", function () { set(false); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  })();
+</script>
