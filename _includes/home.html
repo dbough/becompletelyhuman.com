@@ -1,6 +1,6 @@
 {%- assign headline_index = site.hero.pick | minus: 1 -%}
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--fold" aria-labelledby="hero-title">
   <div class="container hero__inner">
     {% include eyebrow-list.html text=site.hero.eyebrow %}
     <h1 id="hero-title" class="hero__title">{{ site.hero.headlines[headline_index] }}</h1>
