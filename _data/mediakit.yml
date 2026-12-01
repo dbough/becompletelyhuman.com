@@ -16,11 +16,16 @@
 #   4. Commit and push. The "Updated" stamp on the page follows.
 #
 # Numbers last taken from YouTube Studio (28 days) and Instagram (30 days)
-# on 2026-11-25. Never put a made-up number here. If a number isn't
+# on 2026-12-01. Never put a made-up number here. If a number isn't
 # available, leave the line out instead of writing TBD.
 #
 # While `draft: true` is set, the page shows a banner. It's off now that the
 # real numbers are in. Add `draft: true` back if you start a big rewrite.
+#
+# Numbers typed inside prose (each channel's `context`, the third highlight)
+# are not pulled from the stats, so recheck them against the stats and
+# audience rows each month. Everything else is shown on /media-kit/,
+# /content-creation/ and the PDF from this one file.
 #
 # Quote anything with a colon in it, like "3:56". Without quotes, YAML
 # reads it as a number.
@@ -31,7 +36,7 @@
 # Save as PDF if someone wants the long version.
 # ---------------------------------------------------------------
 
-updated: 2026-11-25
+updated: 2026-12-01
 
 # First person, a few short sentences. This is the first thing a brand reads.
 # `bio_short` is the version on the one-page PDF.
@@ -53,15 +58,17 @@ bio_short: >-
 
 # Three big numbers at the top of the page and on /content-creation/.
 highlights:
-  # `channel` appends that channel's date range to the label.
-  - value: 708K
+  # `channel` appends that channel's date range to the label. `stat` pulls
+  # the value from that channel's stats below (so Views here always matches
+  # the channel card and the PDF). `value` is shown exactly as typed.
+  - stat: Views
     channel: YouTube
     label: YouTube views
-  - value: 279K
+  - stat: Views
     channel: Instagram
     label: Instagram views
   - value: 35 to 54
-    label: About 70% of YouTube viewers and 75% of Instagram followers
+    label: About 70% of YouTube viewers and 74% of Instagram followers
 
 # One card per channel. `topics` show as tags on the card. Leave url blank
 # until the link is confirmed (the card then shows no link). Exactly three
@@ -72,26 +79,25 @@ channels:
     handle: Dan Unfinished
     icon: youtube
     url: "https://www.youtube.com/@danunfinished"
-    from: 2026-10-28
-    to: 2026-11-25
+    from: 2026-11-03
+    to: 2026-12-01
     stats:
       - label: Total subscribers
-        value: 3.6K
+        value: 3.8K
       - label: Views
-        value: 708K
+        value: 493K
       - label: Watch hours
-        value: 20.6K
+        value: 14.4K
     note: >-
       Honest, long-form videos about career setbacks, the tech industry, and
       starting over after a career gets turned upside down. People watch about 4 minutes
       of each video on average, around a third of it.
     context: >-
       Most of the recent views come from two videos that took off (listed
-      below). 19 videos so far.
+      below). 23 videos so far.
     topics_label: Topic categories, per YouTube
     topics:
       - Business
-      - Software
       - Technology
       - Engineering
       - Lifestyle
@@ -102,22 +108,22 @@ channels:
     handle: "@the.dan.b"
     icon: instagram
     url: "https://www.instagram.com/the.dan.b/"
-    from: 2026-10-26
-    to: 2026-11-25
+    from: 2026-11-01
+    to: 2026-11-30
     stats:
       - label: Total followers
-        value: 528
+        value: 547
       - label: Views
-        value: 279K
+        value: 242K
       - label: Interactions
-        value: 22K
+        value: 20K
     note: >-
       Short, funny, sometimes inspirational Reels about being middle aged,
       ADHD, and faith. Nearly all views are Reels. They're also posted to
       TikTok at the same handle.
     context: >-
-      A small account that's growing fast, up from about 215 followers a
-      month ago. 96% of views come from people who don't follow yet.
+      A small account that's growing fast, up from about 255 followers a
+      month ago. 95% of views come from people who don't follow yet.
     topics_label: Topics
     topics:
       - Middle age
@@ -134,17 +140,17 @@ audience:
     kind: Viewers
     rows:
       - label: Age
-        value: 35 to 44 (38%), 45 to 54 (32%), 25 to 34 (13%), 55 to 64 (12%)
+        value: 35 to 44 (39%), 45 to 54 (32%), 25 to 34 (13%), 55 to 64 (12%)
       - label: Gender
-        value: 92% men, 8% women
+        value: 91% men, 9% women
       - label: Top locations
-        value: United States 47%, Canada 7%, United Kingdom 6%, India 4%
+        value: United States 45%, Canada 7%, United Kingdom 7%, Australia 4%
       - label: Household income
         extra: true
         value: 63% in the top 10% of household incomes, per YouTube's estimates
       - label: Interests
         extra: true
-        value: Online banking, car buying, value shopping, business news, investing
+        value: Online banking, car buying, value shopping, investing, business professionals
       - label: Shopping for
         extra: true
         value: Retirement planning, real estate
@@ -154,13 +160,13 @@ audience:
     note: Most views come from non-followers.
     rows:
       - label: Age
-        value: 35 to 44 (43%), 45 to 54 (32%), 25 to 34 (13%), 55 to 64 (8%)
+        value: 35 to 44 (43%), 45 to 54 (31%), 25 to 34 (13%), 55 to 64 (8%)
       - label: Gender
         value: 50% women, 50% men
       - label: Top locations
         value: United States 62%, United Kingdom 7%, Australia 5%, Canada 5%
       - label: Language
-        value: 92% English
+        value: 91% English
 
 # Formats and rates. Price is text so "$1,000" and "Quoted per project" both
 # work. Titles stay short: they also show as tags on /content-creation/.
@@ -194,11 +200,11 @@ samples:
   - title: "Engineering Manager, fired at 48, AI is changing things quickly"
     platform: YouTube
     url: "https://www.youtube.com/watch?v=xKAOcLvibNE"
-    note: 590K views
+    note: 669K views
   - title: "Starting to struggle after getting fired at 48, 3+ months later."
     platform: YouTube
     url: "https://www.youtube.com/watch?v=i61kehC97o0"
-    note: 131K views
+    note: 161K views
   - title: "When your ADHD meds wear off..."
     platform: Instagram Reel
     url: "https://www.instagram.com/reel/Deuz2Hmhg6O/"

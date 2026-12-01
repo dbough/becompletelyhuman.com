@@ -19,13 +19,7 @@ permalink: /media-kit/
         <p class="hero__lede">{{ kit.bio }}</p>
         <p class="kit__download no-print"><a href="{{ '/assets/Dan-Bough-Media-Kit.pdf' | relative_url }}" download>Download the one-page PDF</a></p>
       </div>
-      {%- if kit.highlights.size > 0 %}
-      <ul class="kit__highlights" role="list">
-        {%- for h in kit.highlights %}
-        <li><strong>{{ h.value }}</strong><span>{{ h.label }}{% if h.channel %}, {% include kit-range.html kit=kit platform=h.channel %}{% endif %}</span></li>
-        {%- endfor %}
-      </ul>
-      {%- endif %}
+      {% include kit-highlights.html kit=kit %}
     </div>
   </section>
 

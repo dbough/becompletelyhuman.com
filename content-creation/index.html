@@ -25,13 +25,7 @@ permalink: /content-creation/
         <a class="btn btn--primary" href="/media-kit/">See the media kit</a>
         <a class="btn btn--outline" href="#make">What I make</a>
       </div>
-      {%- if kit.highlights.size > 0 %}
-      <ul class="kit__highlights" role="list">
-        {%- for h in kit.highlights %}
-        <li><strong>{{ h.value }}</strong><span>{{ h.label }}{% if h.channel %}, {% include kit-range.html kit=kit platform=h.channel %}{% endif %}</span></li>
-        {%- endfor %}
-      </ul>
-      {%- endif %}
+      {% include kit-highlights.html kit=kit %}
     </div>
   </section>
 

@@ -53,9 +53,9 @@ body_class: onesheet
         {%- for a in kit.audience %}
         <p class="sheet__sub">{{ a.channel }}</p>
         <ul>
-          {%- for r in a.rows limit: 3 %}
+          {%- for r in a.rows %}{% unless r.extra %}
           <li><b>{{ r.label }}:</b> {{ r.value }}</li>
-          {%- endfor %}
+          {%- endunless %}{% endfor %}
         </ul>
         {%- endfor %}
       </div>

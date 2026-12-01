@@ -1,0 +1,22 @@
+{%- comment -%}
+  The three big numbers on /media-kit/ and /content-creation/. A highlight
+  with `stat` (like "Views") pulls its value from that channel's stats in
+  _data/mediakit.yml, so it can never disagree with the channel card or the
+  PDF. A highlight with `value` is shown as typed. Usage:
+  {% include kit-highlights.html kit=kit %}
+{%- endcomment -%}
+{%- if include.kit.highlights.size > 0 %}
+<ul class="kit__highlights" role="list">
+  {%- for h in include.kit.highlights %}
+  {%- assign hv = h.value -%}
+  {%- if h.stat -%}
+    {%- for c in include.kit.channels -%}
+      {%- if c.platform == h.channel -%}
+        {%- for s in c.stats -%}{%- if s.label == h.stat -%}{%- assign hv = s.value -%}{%- endif -%}{%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif %}
+  <li><strong>{{ hv }}</strong><span>{{ h.label }}{% if h.channel %}, {% include kit-range.html kit=include.kit platform=h.channel %}{% endif %}</span></li>
+  {%- endfor %}
+</ul>
+{%- endif %}
