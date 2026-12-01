@@ -20,6 +20,9 @@ permalink: /media-kit/
         <p class="kit__download no-print"><a href="{{ '/assets/Dan-Bough-Media-Kit.pdf' | relative_url }}" download>Download the one-page PDF</a></p>
       </div>
       {% include kit-highlights.html kit=kit %}
+      <div class="hero__actions kit__jump no-print">
+        <a class="btn btn--primary" href="#watching">See who's watching<span aria-hidden="true">&nbsp;↓</span></a>
+      </div>
     </div>
   </section>
 
@@ -31,7 +34,7 @@ permalink: /media-kit/
   </div>
   {%- endif %}
 
-  <section class="section" aria-labelledby="channels-title">
+  <section class="section" id="watching" aria-labelledby="channels-title">
     <div class="container">
       <header class="section__header">
         <p class="eyebrow">Channels and audience</p>

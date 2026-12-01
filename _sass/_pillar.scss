@@ -740,6 +740,12 @@
   font-weight: 600;
 }
 
+// Media kit: button under the stats that jumps to "Who's watching."
+.pillar .hero--kit .kit__jump {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+}
+
 // Coaching credential line under the hero paragraph.
 .pillar .hero__cred {
   max-width: 640px;
