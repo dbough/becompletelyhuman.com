@@ -4,7 +4,8 @@
   visitors never get sent to another page to say hello. Always id="contact",
   so the header's Contact button scrolls to it on any page.
   Params:
-    eyebrow, title, text  Heading copy. Capture text first if it has links.
+    eyebrow               Small label above the heading. The heading is always
+                          "Let's talk." with no text under it (Dan, 2026-12-01).
     topic                 Topic preselected in the dropdown (default "Something else").
     email_subject         Subject for the mailto link under the form.
   A ?topic= in the URL still overrides the preselected topic.
@@ -15,8 +16,7 @@
   <div class="container">
     <div class="contact">
       <p class="eyebrow">{{ include.eyebrow | default: "Contact" }}</p>
-      <h2 id="contact-title">{{ include.title | default: "Say hello." }}</h2>
-      <p>{{ include.text }}</p>
+      <h2 id="contact-title">Let's talk.</h2>
 
       {%- if site.contact_form %}
       <div class="contact__form" data-form-view>
