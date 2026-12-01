@@ -740,21 +740,17 @@
   font-weight: 600;
 }
 
-// Stats row under the media kit intro.
-.pillar .kit__stats {
-  padding-block: 2.5rem 0;
-}
-
-.pillar .kit__stats .kit__highlights {
-  margin-top: 0;
-}
-
 // Coaching credential line under the hero paragraph.
 .pillar .hero__cred {
   max-width: 640px;
   margin: -1.25rem auto 2.25rem;
   color: var(--text-dim);
   font-size: 0.95rem;
+}
+
+// Keep a short name (like "Dan Unfinished") from breaking across lines.
+.pillar .nowrap {
+  white-space: nowrap;
 }
 
 // Channel names that link out.
