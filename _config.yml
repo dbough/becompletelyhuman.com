@@ -27,6 +27,10 @@ email: hello@becompletelyhuman.com
 # just the email button. Use a form separate from the ReviewChaser one.
 contact_form: https://formspree.io/f/mdegwnag
 
+# Calendly link for "grab a time to talk" (every contact form) and the
+# coaching "Book a free intro call" button.
+calendly: https://calendly.com/danbough/30-minutes
+
 # Google Analytics 4 measurement ID. Leave blank to turn analytics off.
 # Only loads on the deployed site, not in local previews.
 google_analytics: G-2Z4TLY6ER8

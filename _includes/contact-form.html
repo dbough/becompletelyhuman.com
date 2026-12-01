@@ -59,7 +59,7 @@
         <h3>Thanks, message sent.</h3>
         <p>I'll get back to you soon.</p>
       </div>
-      <p class="contact__address">Prefer email? <a href="mailto:{{ site.email }}{% if include.email_subject %}?subject={{ include.email_subject | uri_escape }}{% endif %}">{{ site.email }}</a></p>
+      <p class="contact__address">Prefer email? <a href="mailto:{{ site.email }}{% if include.email_subject %}?subject={{ include.email_subject | uri_escape }}{% endif %}">{{ site.email }}</a>. Or <a href="{{ site.calendly }}">grab a time to talk</a>.</p>
       {%- else %}
       <a class="btn btn--primary btn--large" href="mailto:{{ site.email }}">Send an email</a>
       <p class="contact__address">or copy it: <span>{{ site.email }}</span></p>
