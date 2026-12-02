@@ -30,9 +30,11 @@
 # Quote anything with a colon in it, like "3:56". Without quotes, YAML
 # reads it as a number.
 #
-# The "Download the one-page PDF" link on /media-kit/ points at a PDF the
-# deploy builds from this file (page: media-kit/one-sheet/). Nothing to
-# maintain: update the numbers and push. The full page also prints with
+# The one-page PDF is request-only (Dan, 2026-12-02): nothing on the site
+# links to it and it is not served publicly. The deploy builds it from this
+# file (page: media-kit/one-sheet/) and attaches it to the GitHub Actions run
+# as the "media-kit-pdf" artifact. Update the numbers, push, then download it
+# from the latest run when someone asks. The full page also prints with
 # Save as PDF if someone wants the long version.
 # ---------------------------------------------------------------
 

@@ -8,7 +8,7 @@ body_class: onesheet
 ---
 {%- comment -%}
   Print-only source for the downloadable media kit PDF. The GitHub Actions
-  workflow prints this page to /assets/Dan-Bough-Media-Kit.pdf on every
+  workflow prints this page to a private PDF artifact (not on the site) on every
   deploy, then removes the page from the site. Content comes only from
   _data/mediakit.yml, so the PDF never goes stale.
 {%- endcomment -%}
