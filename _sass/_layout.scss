@@ -43,6 +43,21 @@
   width: 40px;
   height: 40px;
   flex-shrink: 0;
+  transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+}
+
+// On pages with the big hero logo, the header mark waits until that logo has
+// scrolled away (the script in _includes/header.html adds --show-mark).
+.site-header--hero-logo:not(.site-header--show-mark) .wordmark__mark {
+  width: 0;
+  opacity: 0;
+  margin-right: -0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark__mark {
+    transition: none;
+  }
 }
 
 // Plain Inter, with "Human" in Ember to match the big title.
@@ -180,6 +195,10 @@
   .wordmark__mark {
     width: 34px;
     height: 34px;
+  }
+
+  .site-header--hero-logo:not(.site-header--show-mark) .wordmark__mark {
+    margin-right: -0.45rem;
   }
 
   .wordmark__text {

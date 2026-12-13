@@ -1,0 +1,8 @@
+{%- comment -%}
+  The logo mark centered at the top of a page hero (Dan, 2026-12-13). The
+  header hides its own small mark until this one scrolls out of view (see the
+  script in _includes/header.html). Pages that use it are listed in
+  hero_logo_pages in that file. Hidden in print: the white ring would vanish
+  on paper.
+{%- endcomment -%}
+<img class="hero__logo no-print" src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="128" height="128" data-hero-logo>

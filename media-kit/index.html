@@ -9,8 +9,9 @@ permalink: /media-kit/
 {%- assign kit = site.data.mediakit -%}
 <div class="pillar">
 
-  <section class="hero hero--kit hero--fold" aria-labelledby="hero-title">
+  <section class="hero hero--kit hero--fold hero--logo" aria-labelledby="hero-title">
     <div class="container hero__inner kit__intro">
+      {% include hero-logo.html %}
       <img class="kit__photo" src="{{ '/assets/img/dan-headshot.jpg' | relative_url }}" alt="{{ kit.name }}" width="640" height="640">
       <div class="kit__intro-text">
         <p class="eyebrow">Media kit <span class="kit__stamp">Updated {{ kit.updated | date: "%B %Y" }}</span></p>

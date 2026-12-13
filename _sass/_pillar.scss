@@ -12,6 +12,12 @@
   padding-block: clamp(3.5rem, 9vw, 6rem) clamp(3rem, 7vw, 5rem);
 }
 
+// With the logo on top, trim the top padding so short phones still see the
+// hero's buttons on the first screen. The media kit keeps its own padding.
+.pillar .hero--logo {
+  padding-top: clamp(2rem, 6vh, 4rem);
+}
+
 .pillar .hero__title {
   max-width: 18ch;
   font-size: clamp(2.25rem, 6vw, 3.75rem);
@@ -581,6 +587,14 @@
 
 .pillar .hero--kit .kit__highlights {
   margin-top: 1.25rem;
+}
+
+// The media kit's first screen is tight, so its logo is a bit smaller and
+// spans the full width above the photo and intro.
+.pillar .hero--kit .hero__logo {
+  grid-column: 1 / -1;
+  width: clamp(56px, 9vh, 96px);
+  margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
 }
 
 .pillar .hero--kit .kit__highlights li {

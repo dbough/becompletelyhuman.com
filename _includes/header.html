@@ -7,9 +7,11 @@
   behind a menu (three-line) button.
 {%- endcomment -%}
 {%- assign contact_pages = "/,/coaching/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
+{%- comment -%} Pages whose hero shows the big logo (_includes/hero-logo.html). On these, the header mark stays hidden until that logo scrolls away. {%- endcomment -%}
+{%- assign hero_logo_pages = "/,/coaching/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
 {%- if contact_pages contains page.url -%}{%- assign contact_href = "#contact" -%}{%- else -%}{%- assign contact_href = "/#contact" -%}{%- endif -%}
 {%- if page.url == "/" -%}{%- assign about_href = "#why" -%}{%- else -%}{%- assign about_href = "/#why" -%}{%- endif -%}
-<header class="site-header">
+<header class="site-header{% if hero_logo_pages contains page.url %} site-header--hero-logo{% endif %}" data-site-header>
   <div class="container site-header__inner">
     <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
       <img class="wordmark__mark" src="{{ '/assets/img/logo-small.svg' | relative_url }}" alt="" width="40" height="40">
@@ -44,5 +46,27 @@
       a.addEventListener("click", function () { set(false); });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  })();
+
+  /* Header mark: on pages whose hero shows the big logo, the small mark in the
+     header stays hidden until the big one scrolls up under the header. */
+  (function () {
+    var header = document.querySelector("[data-site-header]");
+    if (!header || !header.classList.contains("site-header--hero-logo")) return;
+    function start() {
+      var logo = document.querySelector("[data-hero-logo]");
+      if (!logo || !("IntersectionObserver" in window)) {
+        header.classList.add("site-header--show-mark");
+        return;
+      }
+      new IntersectionObserver(function (entries) {
+        header.classList.toggle("site-header--show-mark", !entries[0].isIntersecting);
+      }, { rootMargin: "-" + header.offsetHeight + "px 0px 0px 0px" }).observe(logo);
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start);
+    } else {
+      start();
+    }
   })();
 </script>
