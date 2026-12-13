@@ -31,6 +31,20 @@
   min-height: calc(100svh - 68px);
 }
 
+// Homepage hero: the logo mark sits centered above the eyebrow, like /connect/.
+// Sizes follow screen height, and the top padding is trimmed so the button
+// still lands on the first screen of short phones.
+.hero--logo {
+  padding-top: clamp(2rem, 6vh, 4rem);
+}
+
+.hero__logo {
+  display: block;
+  width: clamp(72px, 13vh, 128px);
+  height: auto;
+  margin: 0 auto clamp(1rem, 3.5vh, 2rem);
+}
+
 .hero__title {
   max-width: 15ch;
   margin-inline: auto;
