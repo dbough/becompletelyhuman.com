@@ -72,15 +72,17 @@ highlights:
   - value: 35 to 54
     label: About 70% of YouTube viewers and 74% of Instagram followers
 
+# Channel names, handles and links are left off on purpose (Dan,
+# 2026-12-13): keep `handle` a generic description and `url` blank.
 # One card per channel. `topics` show as tags on the card. Leave url blank
 # until the link is confirmed (the card then shows no link). Exactly three
 # stats per card keeps the grid tidy. `from` and `to` are the reporting
 # window for every number except the total subscriber and follower counts.
 channels:
   - platform: YouTube
-    handle: Dan Unfinished
+    handle: Long-form tech and career channel
     icon: youtube
-    url: "https://www.youtube.com/@danunfinished"
+    url: ""
     from: 2026-11-03
     to: 2026-12-01
     stats:
@@ -103,9 +105,9 @@ channels:
       - Knowledge
 
   - platform: Instagram
-    handle: "@the.dan.b"
+    handle: Short-form Reels
     icon: instagram
-    url: "https://www.instagram.com/the.dan.b/"
+    url: ""
     from: 2026-11-01
     to: 2026-11-30
     stats:
@@ -117,7 +119,7 @@ channels:
         value: 20K
     note: >-
       Short, funny Reels about middle age, ADHD, and everyday faith. Also
-      posted to TikTok at the same handle.
+      posted to TikTok.
     topics_label: Topics
     topics:
       - Middle age
@@ -168,7 +170,7 @@ offers:
   - title: Mid-roll sponsor spot
     icon: video
     price: $500
-    text: A 60 to 90 second spot in the middle of a Dan Unfinished video, in my own words and clearly labeled as sponsored.
+    text: A 60 to 90 second spot in the middle of one of my YouTube videos, in my own words and clearly labeled as sponsored.
   - title: Dedicated video
     icon: camera
     price: $1,000
@@ -190,22 +192,19 @@ rates_note: >-
 # Real pieces only. Best performers, not newest. Leave the list empty
 # ([]) and the section stays out of the page (in draft it shows a reminder).
 # Fields: title, platform, url (optional), note
+# Describe pieces generically, no real titles or links (Dan, 2026-12-13).
 samples:
-  - title: "Engineering Manager, fired at 48, AI is changing things quickly"
+  - title: A long-form video on my career getting turned upside down at 48, and how AI is changing tech work
     platform: YouTube
-    url: "https://www.youtube.com/watch?v=xKAOcLvibNE"
     note: 669K views
-  - title: "Starting to struggle after getting fired at 48, 3+ months later."
+  - title: A follow-up video on how the first few months really went
     platform: YouTube
-    url: "https://www.youtube.com/watch?v=i61kehC97o0"
     note: 161K views
-  - title: "When your ADHD meds wear off..."
+  - title: A short, funny Reel about ADHD meds wearing off
     platform: Instagram Reel
-    url: "https://www.instagram.com/reel/Deuz2Hmhg6O/"
     note: 197K views
-  - title: "Trying to read the Bible with ADHD..."
+  - title: A short, funny Reel about reading the Bible with ADHD
     platform: Instagram Reel
-    url: "https://www.instagram.com/reel/De9oqbPRMVJ/"
     note: 64K views
 
 # Add a name only after the partner says it's fine to list them.
