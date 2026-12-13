@@ -635,6 +635,11 @@
 // Phones: a smaller photo, and the third stat spans the row, so all three
 // numbers still land on the first screen.
 @media (max-width: 899px) {
+  .pillar .hero--kit .hero__logo {
+    width: 44px;
+    margin-bottom: 0.5rem;
+  }
+
   .pillar .hero--kit .kit__photo {
     width: 84px;
     margin-bottom: 0.75rem;
