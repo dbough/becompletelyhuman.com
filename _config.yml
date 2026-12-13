@@ -74,6 +74,8 @@ sass:
 
 exclude:
   - README.md
+  - CLAUDE.md
+  - claude
   - Gemfile
   - Gemfile.lock
   - CNAME
