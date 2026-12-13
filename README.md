@@ -16,7 +16,7 @@ The homepage for Completely Human LLC. The site lives at **becompletelyhuman.com
 | Page copy (hero text, Why, Contact) | `index.html` |
 | Header / footer | `_includes/header.html`, `_includes/footer.html` |
 | Styles | `_sass/` (`_tokens.scss` holds the base colors) |
-| Logo and favicon | `assets/img/logo.svg` (large), `assets/img/logo-small.svg` (header), `assets/img/apple-touch-icon.png`, and `favicon.ico` at the root. All from Dan's Canva mark set (2026-12-13). The title treatment uses `glyph-c.png` and `glyph-h.png`, cut from the old CH logo, as CSS masks (`.glyph` in `_sass/_sections.scss`) |
+| Logo and favicon | `assets/img/logo.svg` (large), `assets/img/logo-small.svg` (header), `assets/img/apple-touch-icon.png`, and `favicon.ico` at the root. All from Dan's Canva mark set (2026-12-13). The brand name is plain Inter, "Human" in Ember (script glyphs dropped 2026-12-13) |
 
 Restart `jekyll serve` after editing `_config.yml`. Everything else reloads on save.
 
