@@ -589,14 +589,6 @@
   margin-top: 1.25rem;
 }
 
-// The media kit's first screen is tight, so its logo is a bit smaller and
-// spans the full width above the photo and intro.
-.pillar .hero--kit .hero__logo {
-  grid-column: 1 / -1;
-  width: clamp(56px, 9vh, 96px);
-  margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
-}
-
 .pillar .hero--kit .kit__highlights li {
   padding: 0.8rem 0.9rem;
 }
@@ -635,11 +627,6 @@
 // Phones: a smaller photo, and the third stat spans the row, so all three
 // numbers still land on the first screen.
 @media (max-width: 899px) {
-  .pillar .hero--kit .hero__logo {
-    width: 44px;
-    margin-bottom: 0.5rem;
-  }
-
   .pillar .hero--kit .kit__photo {
     width: 84px;
     margin-bottom: 0.75rem;

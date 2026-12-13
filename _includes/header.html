@@ -8,7 +8,7 @@
 {%- endcomment -%}
 {%- assign contact_pages = "/,/coaching/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
 {%- comment -%} Pages whose hero shows the big logo (_includes/hero-logo.html). On these, the header mark stays hidden until that logo scrolls away. {%- endcomment -%}
-{%- assign hero_logo_pages = "/,/coaching/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
+{%- assign hero_logo_pages = "/,/coaching/,/content-creation/,/tech-consulting/" | split: "," -%}
 {%- if contact_pages contains page.url -%}{%- assign contact_href = "#contact" -%}{%- else -%}{%- assign contact_href = "/#contact" -%}{%- endif -%}
 {%- if page.url == "/" -%}{%- assign about_href = "#why" -%}{%- else -%}{%- assign about_href = "/#why" -%}{%- endif -%}
 <header class="site-header{% if hero_logo_pages contains page.url %} site-header--hero-logo{% endif %}" data-site-header>
