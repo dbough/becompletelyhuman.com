@@ -1,6 +1,6 @@
 {%- comment -%}
   Page-based nav (Dan, 2026-12-01): every link means the same thing on every
-  page. Coaching and Content Creation go to their pages (the media kit counts
+  page. Coaching, Tech Consulting and Content Creation go to their pages (the media kit counts
   as Content Creation), About goes to Dan's story on the homepage, and Contact
   scrolls to the contact form at the bottom of the current page. Add Tech
   Consulting here when that page launches. On phones the page links sit
@@ -20,6 +20,7 @@
       <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-nav-toggle><svg class="site-nav__icon site-nav__icon--open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="site-nav__icon site-nav__icon--close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="site-nav__menu" id="site-menu">
         <a class="site-nav__link" href="{{ '/coaching/' | relative_url }}"{% if page.url contains '/coaching/' %} aria-current="page"{% endif %}>Coaching</a>
+        <a class="site-nav__link" href="{{ '/tech-consulting/' | relative_url }}"{% if page.url contains '/tech-consulting/' %} aria-current="page"{% endif %}>Tech Consulting</a>
         <a class="site-nav__link" href="{{ '/content-creation/' | relative_url }}"{% if page.url contains '/content-creation/' or page.url contains '/media-kit/' %} aria-current="page"{% endif %}>Content Creation</a>
         <a class="site-nav__link" href="{{ about_href }}">About</a>
       </div>
