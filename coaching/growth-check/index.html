@@ -1,0 +1,134 @@
+---
+layout: default
+title: Growth check
+description: >-
+  A two minute quiz to see where you are right now: stuck, in transition, or
+  ready for more. Free, from Dan Bough at Completely Human.
+permalink: /coaching/growth-check/
+---
+<div class="quiz" data-quiz data-endpoint="{{ site.quiz_endpoint }}" data-calendly="{{ site.calendly }}">
+
+  <section data-step="intro">
+    <p class="eyebrow">Growth check</p>
+    <h1 class="hero__title">Where are you right now?</h1>
+    <p class="hero__lede">
+      Seven quick questions, about two minutes. No wrong answers. You get a
+      straight read on where you are and what might help next.
+    </p>
+    <div class="hero__actions"><button class="btn btn--primary" type="button" data-start>Start the quiz</button></div>
+  </section>
+
+  <section data-step="question" hidden>
+    <p class="quiz__progress" aria-hidden="true"><span class="quiz__bar" data-bar></span></p>
+    <p class="quiz__count" data-count></p>
+    <h2 class="quiz__q" data-q tabindex="-1"></h2>
+    <ul class="quiz__opts" data-opts role="list"></ul>
+    <button class="quiz__back" type="button" data-back>Back</button>
+  </section>
+
+  <section data-step="form" hidden>
+    <p class="eyebrow">Almost there</p>
+    <h2 class="quiz__q" tabindex="-1">Where should I send your result?</h2>
+    <form class="quiz__form" data-form>
+      <label>First name <input type="text" name="name" required autocomplete="given-name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>LinkedIn profile link <span class="hint">Optional. Helps me say hello in the right place.</span>
+        <input type="url" name="linkedin" placeholder="https://www.linkedin.com/in/..." autocomplete="url"></label>
+      <label class="consent"><input type="checkbox" name="consent" required>
+        <span>It's okay for Dan to reach out about my result. No spam, and I can say stop anytime.</span></label>
+      <input class="quiz__hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><button class="btn btn--primary" type="submit">Show my result</button></div>
+      <p class="quiz__note">I'll only use this to follow up about your result.</p>
+    </form>
+  </section>
+
+  <section class="quiz__result" data-step="result" hidden>
+    <p class="eyebrow">Your result</p>
+    <h2 data-r-title tabindex="-1"></h2>
+    <div data-r-body></div>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ site.calendly }}">Book a free intro call</a>
+    </div>
+    <p class="quiz__note">Thirty minutes, no commitment, no agenda.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-quiz]');
+  var endpoint = root.dataset.endpoint;
+  // t: S = stuck, T = in transition, L = level up
+  var Q = [
+    { q: "Which sounds most like you right now?", o: [
+      ["I'm not sure what's next.", "S"], ["Something big just changed: a job loss, a new job, or a promotion.", "T"], ["Things are good, but I want more.", "L"]] },
+    { q: "What's on your mind most days?", o: [
+      ["I don't have a clear direction.", "S"], ["How do I handle all this change?", "T"], ["How do I take on a bigger challenge?", "L"]] },
+    { q: "How long have you felt this way?", o: [
+      ["A few weeks", "", 1], ["A few months", "", 2], ["A year or more", "", 3]] },
+    { q: "How would you describe your energy lately?", o: [
+      ["Flat or drained.", "S"], ["Scrambling to keep up.", "T"], ["Motivated, a little restless.", "L"]] },
+    { q: "What changed recently?", o: [
+      ["Nothing, and that's kind of the problem.", "S"], ["My job or role changed.", "T"], ["I hit a goal and I'm looking past it.", "L"]] },
+    { q: "What would help most?", o: [
+      ["Clarity on which way to go.", "S"], ["A plan for what's changing.", "T"], ["Accountability and a sharper edge.", "L"]] },
+    { q: "How ready are you to get help with this?", o: [
+      ["Just curious.", "", 1], ["Open to it.", "", 2], ["Ready to start soon.", "", 3]] }
+  ];
+  var R = {
+    S: { name: "Stuck", title: "You're feeling stuck, and that's a real starting point.",
+      body: "<p>You know something needs to change, but the next step isn't clear yet. That's not a flaw. It usually means you've outgrown how things have been working.</p><p>The good news: you don't have to figure it all out alone, or all at once. A conversation can turn a foggy feeling into one clear next move.</p>", },
+    T: { name: "In transition", title: "You're in the middle of a transition.",
+      body: "<p>A lot just changed, and you're finding your footing. Whether it was a job loss, a new job, or a promotion, it takes real energy to land well.</p><p>This is a great moment to be intentional. A little support now helps you decide what you want this next chapter to look like, instead of just reacting to it.</p>", },
+    L: { name: "Level up", title: "You're ready for the next level.",
+      body: "<p>Things are going well, and you still feel pulled toward more. That restlessness is useful. It's pointing at something.</p><p>The work from here is getting specific about what \"more\" means for you, then building the habits and accountability to go get it.</p>" }
+  };
+
+  var step = 0, answers = [], seg = "S";
+  var $ = function (s) { return root.querySelector(s); };
+  function show(n) {
+    ["intro", "question", "form", "result"].forEach(function (k) { $('[data-step="' + k + '"]').hidden = (k !== n); });
+    var h = $('[data-step="' + n + '"] [tabindex="-1"]'); if (h) h.focus();
+    root.scrollIntoView({ block: "start" });
+  }
+  function render() {
+    var item = Q[step];
+    $("[data-count]").textContent = "Question " + (step + 1) + " of " + Q.length;
+    $("[data-bar]").style.width = (step / Q.length * 100) + "%";
+    $("[data-q]").textContent = item.q;
+    var ul = $("[data-opts]"); ul.innerHTML = "";
+    item.o.forEach(function (o, i) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "quiz__opt"; b.textContent = o[0];
+      b.addEventListener("click", function () { answers[step] = i; step++; step < Q.length ? render() : show("form"); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    show("question");
+  }
+  function score() {
+    var c = { S: 0, T: 0, L: 0 };
+    Q.forEach(function (q, i) { var t = q.o[answers[i]][1]; if (t) c[t]++; });
+    // ties go to the answer to question 1, which is the most direct self-report
+    var first = Q[0].o[answers[0]][1];
+    seg = ["S", "T", "L"].sort(function (a, b) { return c[b] - c[a] || (b === first) - (a === first); })[0];
+  }
+  $("[data-start]").addEventListener("click", render);
+  $("[data-back]").addEventListener("click", function () { if (step > 0) { step--; render(); } else show("intro"); });
+  $("[data-form]").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    score();
+    var r = R[seg];
+    var payload = {
+      name: f.name.value.trim(), email: f.email.value.trim(), linkedin: f.linkedin.value.trim(),
+      segment: r.name,
+      answers: answers.join(","), _gotcha: f._gotcha.value
+    };
+    if (endpoint && !payload._gotcha) {
+      try { fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) }); } catch (err) {}
+    }
+    $("[data-r-title]").textContent = r.title;
+    $("[data-r-body]").innerHTML = r.body;
+    show("result");
+  });
+})();
+</script>
