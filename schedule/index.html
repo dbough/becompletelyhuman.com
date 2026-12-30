@@ -1,0 +1,39 @@
+---
+layout: default
+title: Schedule
+description: >-
+  Book a call or session with Dan Bough at Completely Human.
+permalink: /schedule/
+coaching_page: true
+---
+{%- comment -%}
+  Wording moved word for word from completelyhumancoaching.com/schedule/ (Dan,
+  2026-12-30: "exactly as is"), em dashes included. Same address on purpose.
+{%- endcomment -%}
+<div class="pillar coach">
+
+  <section class="hero hero--page" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <p class="eyebrow">Book Time</p>
+      <h1 id="hero-title" class="hero__title">Let's find a time.</h1>
+      <p class="hero__lede">Choose the option that fits where you are.</p>
+      <div class="split">
+        <div class="panel">
+          <p class="panel__sub">30 minutes &middot; Free</p>
+          <h2>Intro Call</h2>
+          <p>Just a conversation to see if working together feels right.</p>
+          <a class="btn" href="{{ site.calendly }}">Book an intro call &rarr;</a>
+        </div>
+        <div class="panel">
+          <p class="panel__sub">45 minutes &middot; Clients</p>
+          <h2>Coaching Session</h2>
+          <p>Regular session for current clients.</p>
+          <a class="btn" href="{{ site.calendly_client }}">Book a session &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include contact-form.html topic="Coaching" email_subject="Coaching" %}
+
+</div>

@@ -1,0 +1,147 @@
+---
+layout: default
+title: Offerings
+description: >-
+  Life coaching with Dan Bough: 8 one-on-one sessions over 16 weeks, built
+  around where and who you want to be.
+permalink: /offerings/
+coaching_page: true
+---
+{%- comment -%}
+  Wording moved word for word from completelyhumancoaching.com/offerings/ (Dan,
+  2026-12-30: "exactly as is"), em dashes included. Same address on purpose.
+  Left out: "Groups and teams" (the workshop isn't advertised right now) and
+  the page top with the intro call button (Dan, 2026-12-30: "jump right into the
+  offering types").
+{%- endcomment -%}
+<div class="pillar coach">
+
+  <section class="section section--top" aria-labelledby="individual-title">
+    <div class="container">
+      <header class="section__header">
+        <h1 id="individual-title">Individual coaching</h1>
+      </header>
+
+      <div class="offers">
+        <div class="panel">
+          <p class="panel__sub">8 sessions &middot; 45 minutes each &middot; Every 2 weeks for 16 weeks</p>
+          <h2>8-Session Engagement</h2>
+          <p>You come in with a north star: where you want to be, and who you want to be, 16 weeks from now. My job is to help you get there.</p>
+          <p>We start by getting clear on your goals and deciding how we'll work together. After that, you choose what we work on each session. It might be one of your goals, a decision you're facing, or whatever is on your mind that day.</p>
+          <p>Along the way, we check in on how we're doing and whether we're headed in the right direction. If we're not, we change the plan. At the end, we look at how far you've come and, hopefully, celebrate.</p>
+          <button type="button" class="btn" data-package="8-Session Engagement">Request an engagement</button>
+        </div>
+
+        <div class="panel" id="something-different">
+          <p class="panel__sub">Custom</p>
+          <h2>Looking for Something Different?</h2>
+          <p>If this doesn't quite fit, let's figure out something that does. That includes cost. I believe coaching should be accessible regardless of your finances. If money is the only thing keeping you from reaching out, let's have a conversation and see if we can find something that works.</p>
+          <p class="offers__label">Ideal for</p>
+          <ul class="ticks">
+            <li>People with a specific situation or timeline that doesn't match the typical engagement</li>
+            <li>Anyone who wants to talk through options before committing to anything</li>
+            <li>Anyone who wants coaching but is worried about the cost</li>
+          </ul>
+          <button type="button" class="btn" data-package="Custom">Request something custom</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include contact-form.html topic="Coaching" email_subject="Coaching" %}
+
+  <dialog class="request" aria-labelledby="request-title" data-request>
+    <button type="button" class="request__close" aria-label="Close" data-request-close>&times;</button>
+    <div data-request-form-view>
+      <h2 id="request-title">Request this</h2>
+      <form action="https://formspree.io/f/mjykyype" method="POST">
+        <div class="form-field">
+          <label for="request-name">Name</label>
+          <input type="text" id="request-name" name="name" placeholder="Your name" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="request-email">Email</label>
+          <input type="email" id="request-email" name="email" placeholder="Where should I write back?" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="request-package">What are you interested in?</label>
+          <select id="request-package" name="package" required>
+            <option value="8-Session Engagement">8-Session Engagement</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="request-message">Message <span class="request__optional">(optional)</span></label>
+          <textarea id="request-message" name="message" placeholder="Anything that would help me get back to you well."></textarea>
+        </div>
+        <input type="hidden" name="_subject" value="Coaching request: 8-Session Engagement">
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="request-gotcha">Leave this blank</label>
+          <input type="text" id="request-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn">Send request &rarr;</button>
+        <p class="request__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div data-request-thanks hidden>
+      <h2>Thanks for reaching out.</h2>
+      <p>I'll get back to you soon to talk through next steps.</p>
+    </div>
+  </dialog>
+
+  <script>
+    /* Request popup: opens with the package you clicked, posts to Formspree. */
+    (function () {
+      var box = document.querySelector("[data-request]");
+      var form = box.querySelector("form");
+      var title = box.querySelector("#request-title");
+      var select = form.elements["package"];
+      var status = box.querySelector(".request__status");
+      var btn = form.querySelector("button[type=submit]");
+      var label = btn.textContent;
+
+      function choose(pkg) {
+        select.value = pkg;
+        /* The first word stays whole, so "8-Session" never splits at its hyphen. */
+        var words = pkg.split(" ");
+        var first = document.createElement("span");
+        first.style.whiteSpace = "nowrap";
+        first.textContent = words.shift();
+        title.textContent = "Request: ";
+        title.append(first, words.length ? " " + words.join(" ") : "");
+        form.elements["_subject"].value = "Coaching request: " + pkg;
+      }
+      document.querySelectorAll("[data-package]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          choose(b.getAttribute("data-package"));
+          box.showModal();
+          if (!form.closest("[hidden]")) form.elements["name"].focus();
+        });
+      });
+      select.addEventListener("change", function () { choose(select.value); });
+      box.querySelector("[data-request-close]").addEventListener("click", function () { box.close(); });
+      box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        status.textContent = "";
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+          .then(function (res) {
+            if (!res.ok) throw new Error("bad response");
+            box.querySelector("[data-request-form-view]").hidden = true;
+            box.querySelector("[data-request-thanks]").hidden = false;
+          })
+          .catch(function () {
+            status.textContent = "Something went wrong. Please try again, or email {{ site.email }}.";
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = label;
+          });
+      });
+    })();
+  </script>
+
+</div>

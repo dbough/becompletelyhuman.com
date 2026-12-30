@@ -1,26 +1,53 @@
+{%- comment -%}
+  The whole coaching pitch on one page (Dan, 2026-12-30: the site is all
+  about coaching). Order: hero, How I can help, The work, fit, contact
+  form. "What a session feels like" and "How it starts" came off the same day
+  at Dan's request; they're in git at a014983. /coaching/ forwards here. Dan's story (About)
+  came off on 2026-12-30 at Dan's request; it's in git at 0c8125b.
+{%- endcomment -%}
 {%- assign headline_index = site.hero.pick | minus: 1 -%}
+<div class="pillar coach">
 
-<section class="hero hero--fold hero--logo" aria-labelledby="hero-title">
+<section class="hero hero--fold hero--photo" aria-labelledby="hero-title">
   <div class="container hero__inner">
-    {% include hero-logo.html %}
-    {% include eyebrow-list.html text=site.hero.eyebrow %}
-    <h1 id="hero-title" class="hero__title">{{ site.hero.headlines[headline_index] }}</h1>
-    <p class="hero__lede">
-      Coaching to help you reach your goals. Tech consulting to save
-      you time and money. Content creation to get your brand in front of an audience.
-      All of it done the completely human way.
-    </p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="#what">See how I can help<span aria-hidden="true">&nbsp;↓</span></a>
+    <div class="hero__text">
+      {% include eyebrow-list.html text=site.hero.eyebrow %}
+      <h1 id="hero-title" class="hero__title">{{ site.hero.headlines[headline_index] }}</h1>
+      <p class="hero__lede">
+        Coaching to help you reach your goals, whether you're stuck, starting
+        something new, or ready for more. All of it done the completely human
+        way.
+      </p>
+      <div class="hero__actions">
+        <a class="btn" href="{{ site.calendly }}">Book a free intro call &rarr;</a>
+        <a class="btn" href="#what">See how I can help<span aria-hidden="true">&nbsp;↓</span></a>
+      </div>
     </div>
+    <figure class="hero__figure">
+      <img class="hero__photo" src="{{ '/assets/img/dan-headshot.jpg' | relative_url }}" alt="Dan Bough" width="640" height="640">
+      <figcaption>
+        <span class="hero__name">Dan Bough</span>
+        <a class="hero__role" href="https://www.credly.com/badges/5d859225-c73f-42c8-a2f3-ca9c68e569fe/public_url">Co-Active Practitioner (CAP)</a>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section" id="what" aria-labelledby="what-title">
+<section class="section section--band" id="what" aria-labelledby="what-title">
   <div class="container">
     <header class="section__header">
       <p class="eyebrow">How I can help</p>
-      <h2 id="what-title">Three ways to succeed.</h2>
+      <h2 id="what-title">Wherever you're starting from.</h2>
+      <p>
+        I help people find fulfillment in their lives. The work is real, and
+        it's often uncomfortable. We go at your pace, sit with what's hard,
+        and do it without pretending to be anything other than human.
+      </p>
+      <p>
+        I'm a husband, a girl dad, a cancer survivor, and a person of faith. I
+        listen well, ask questions that matter, and genuinely care about the
+        people I sit with.
+      </p>
     </header>
 
     <ul class="card-grid" role="list">
@@ -29,64 +56,61 @@
         <span class="card__icon" aria-hidden="true">{% include icon.html name=item.icon %}</span>
         <h3 class="card__title">{{ item.name }}</h3>
         <p class="card__text">{{ item.description }}</p>
-        {%- if item.link and item.link != "" %}
-        <a class="card__link" href="{{ item.link }}">
-          {{ item.link_label | default: "Learn more" }}<span class="card__arrow" aria-hidden="true">{% if item.link contains "://" %}↗{% else %}→{% endif %}</span>
-        </a>
-        {%- else %}
-        <a class="card__link card__link--quiet" href="#contact">
-          Ask about {{ item.name | downcase }}<span class="card__arrow" aria-hidden="true">→</span>
-        </a>
-        {%- endif %}
       </li>
       {%- endfor %}
     </ul>
+
+    <p class="note">You don't have to fit a profile. If something here is resonating, that's enough.</p>
   </div>
 </section>
 
-<section class="section section--band" id="why" aria-labelledby="why-title">
-  <div class="container why">
-    <header class="why__header">
-      <p class="eyebrow">Why Completely Human</p>
-      <h2 id="why-title">Because nobody does their best work pretending.</h2>
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section__header">
+      <p class="eyebrow">The work</p>
+      <h2 id="work-title">What we dig into together.</h2>
+      <p>The goals, the agenda and the topics are yours. Every conversation is its own thing, but some themes come up again and again.</p>
     </header>
-
-    <div class="why__body">
-      <img class="why__photo" src="{{ '/assets/img/dan-headshot.jpg' | relative_url }}" alt="Dan Bough" width="640" height="640" loading="lazy">
-      <p>
-        I wanted to be a comic book artist. Then I spent my twenties bouncing
-        between accounting, sociology, and zookeeping before I landed in tech.
-        I've now spent more than twenty years there: tech support, networks,
-        phone systems, contact centers, sysadmin work, and thirteen years
-        building software and leading engineering teams.
-      </p>
-      <p>
-        Leading teams taught me that the people are the hard part, and the
-        part that matters most. Helping people grow is the work I kept coming
-        back to, so now I do it as a coach.
-      </p>
-      <p>
-        Then my career got turned upside down. Instead of hiding that, I
-        started talking about it on camera, one human talking to another.
-        Figuring out what comes next, out loud, turned into an audience.
-      </p>
-      <p>
-        None of it was a straight line, and every detour taught me something
-        I still use.
-      </p>
-      <p>
-        To me, being completely human means showing up as who you are,
-        without the fear of being judged or seen as less. People do their
-        best work when they can be themselves, whether that's for a person,
-        a business, or a brand, and that's how I work with you.
-      </p>
-      <p>
-        My goal is to help you be successful, and being completely human is
-        how I do it.
-      </p>
-      <p class="why__sign">Dan <span>Bough</span>, founder</p>
+    <div class="panel panel--narrow">
+      <ul class="ticks">
+        <li>Where you're fulfilled, and where you're not</li>
+        <li>Your values, and how they show up (or don't) in your life</li>
+        <li>A healthier relationship with self-doubt</li>
+        <li>Trusting your wisest self, so you aren't living by other people's expectations</li>
+        <li>What lights you up, and how to make more room for it</li>
+      </ul>
     </div>
   </div>
 </section>
 
-{% include contact-form.html eyebrow="Contact" %}
+<section class="section section--band" id="fit" aria-labelledby="fit-title">
+  <div class="container">
+    <header class="section__header">
+      <p class="eyebrow">Fit</p>
+      <h2 id="fit-title">An honest look at who this works for.</h2>
+    </header>
+
+    <div class="split">
+      <div class="panel">
+        <h3>Good fit</h3>
+        <ul class="ticks">
+          <li>You're ready to put real time and effort into it.</li>
+          <li>You'll try things between sessions and share what you learned.</li>
+          <li>You want someone in your corner who will cheer you on and still ask the hard questions.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Not a fit</h3>
+        <ul class="ticks ticks--no">
+          <li>You want someone to hand you the answers.</li>
+          <li>You want to talk about change without trying anything different.</li>
+          <li>You're looking for therapy or mental health treatment. Coaching isn't that.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include contact-form.html topic="Coaching" email_subject="Coaching" %}
+
+</div>

@@ -16,7 +16,7 @@
   name: Ember
   accent: "#ff7a3d"
   accent_hi: "#ff9563"
-  on_accent: "#ffffff"
+  on_accent: "#121110"
 
 - id: marigold
   name: Marigold

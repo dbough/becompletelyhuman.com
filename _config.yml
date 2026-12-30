@@ -10,8 +10,8 @@ connect_link: false
 title: Completely Human
 legal_name: Completely Human LLC
 description: >-
-  Coaching, tech consulting, and content creation from Dan Bough, done the
-  completely human way.
+  Life coaching with Dan Bough, done the completely human way. Start with a
+  free 30-minute call.
 
 url: "https://becompletelyhuman.com"
 baseurl: ""
@@ -27,9 +27,14 @@ email: hello@becompletelyhuman.com
 # just the email button. Use a form separate from the ReviewChaser one.
 contact_form: https://formspree.io/f/mdegwnag
 
-# Calendly link for "grab a time to talk" (every contact form) and the
-# coaching "Book a free intro call" button.
-calendly: https://calendly.com/danbough/30-minutes
+# Calendly links.
+# calendly:         the free coaching intro call ("Book a free intro call", and
+#                   "grab a time to talk" under the coaching contact forms)
+# calendly_client:  45 minute sessions for current clients (/schedule/)
+# calendly_general: "grab a time to talk" on the unlinked, non-coaching pages
+calendly: https://calendly.com/danbough/intro-coaching
+calendly_client: https://calendly.com/danbough/coaching-session
+calendly_general: https://calendly.com/danbough/30-minutes
 
 # Google Analytics 4 measurement ID. Leave blank to turn analytics off.
 # Only loads on the deployed site, not in local previews.
@@ -41,14 +46,14 @@ google_analytics: G-2Z4TLY6ER8
 # ---------------------------------------------------------------
 coming_soon:
   enabled: false
-  eyebrow: Coaching · Consulting · Software · Content
+  eyebrow: Life Coaching # also shown on /connect/
 
 # ---------------------------------------------------------------
 # Hero headline (full site). Pick one by number (1, 2, or 3).
 # ---------------------------------------------------------------
 hero:
   pick: 1
-  eyebrow: Coaching · Tech Consulting · Content Creation
+  eyebrow: Life Coaching
   headlines:
     - "Let's get you growing."
     - "Real work from someone who's still figuring it out."

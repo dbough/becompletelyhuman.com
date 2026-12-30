@@ -1,0 +1,45 @@
+---
+layout: default
+title: Resources
+description: >-
+  Client resources from Completely Human.
+permalink: /resources/
+coaching_page: true
+---
+{%- comment -%}
+  Wording moved word for word from completelyhumancoaching.com/resources/ (Dan,
+  2026-12-30: "exactly as is"), em dashes included. Same address on purpose.
+{%- endcomment -%}
+<div class="pillar coach">
+
+  <section class="hero hero--page" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <p class="eyebrow">Client Resources</p>
+      <h1 id="hero-title" class="hero__title">Resources</h1>
+      <p class="hero__lede">Materials to support your coaching work. Download or open any of these as you need them.</p>
+      <div class="panel panel--narrow">
+        <h2>Wheel of Life</h2>
+        <p>A snapshot of where you are across nine life areas — a useful starting point for reflection.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn" data-copy="{{ '/resources/wheel-of-life.pdf' | absolute_url }}">Copy link</button>
+          <a class="btn" href="{{ '/resources/wheel-of-life.pdf' | relative_url }}" target="_blank" rel="noopener">Download</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include contact-form.html topic="Coaching" email_subject="Coaching" %}
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      var label = b.textContent;
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "Copied!";
+          setTimeout(function () { b.textContent = label; }, 2000);
+        });
+      });
+    });
+  </script>
+
+</div>

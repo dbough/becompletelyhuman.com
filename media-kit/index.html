@@ -5,6 +5,7 @@ description: >-
   Media kit for Dan Bough and Completely Human: channels, audience, formats,
   and how working together goes. Updated regularly.
 permalink: /media-kit/
+noindex: true
 ---
 {%- assign kit = site.data.mediakit -%}
 <div class="pillar">
@@ -20,7 +21,7 @@ permalink: /media-kit/
       </div>
       {% include kit-highlights.html kit=kit %}
       <div class="hero__actions kit__jump no-print">
-        <a class="btn btn--primary" href="#watching">See who's watching<span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="btn" href="#watching">See who's watching<span aria-hidden="true">&nbsp;↓</span></a>
       </div>
     </div>
   </section>

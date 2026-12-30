@@ -6,6 +6,7 @@ description: >-
   Two channels, a growing audience, and room to work with brands that want
   to reach it.
 permalink: /content-creation/
+noindex: true
 ---
 {%- assign kit = site.data.mediakit -%}
 <div class="pillar">
@@ -23,8 +24,8 @@ permalink: /content-creation/
         the people who watch.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="/media-kit/">See the media kit</a>
-        <a class="btn btn--outline" href="#make">What I make</a>
+        <a class="btn" href="/media-kit/">See the media kit &rarr;</a>
+        <a class="btn" href="#make">What I make<span aria-hidden="true">&nbsp;↓</span></a>
       </div>
       {% include kit-highlights.html kit=kit %}
     </div>
@@ -112,7 +113,7 @@ permalink: /content-creation/
       </ul>
 
       <div class="hero__actions">
-        <a class="btn btn--primary" href="/media-kit/">See the full media kit</a>
+        <a class="btn" href="/media-kit/">See the full media kit &rarr;</a>
       </div>
     </div>
   </section>

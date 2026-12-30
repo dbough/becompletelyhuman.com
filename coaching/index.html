@@ -1,142 +1,24 @@
 ---
-layout: default
-title: Coaching
-description: >-
-  Life coaching for anyone who wants to grow. One on one sessions with Dan
-  Bough, starting with a free 30 minute call. No commitment, no agenda.
 permalink: /coaching/
 ---
-<div class="pillar">
-
-  <section class="hero hero--fold hero--logo" aria-labelledby="hero-title">
-    <div class="container hero__inner">
-      {% include hero-logo.html %}
-      <p class="eyebrow">Coaching</p>
-      <h1 id="hero-title" class="hero__title">Grow on your own terms.</h1>
-      <p class="hero__lede">
-        Something needs to change, and you get to decide what. I partner with
-        you, bring radical curiosity, and keep the goals, the agenda and the
-        topics in your hands.
-      </p>
-      <p class="hero__cred">
-        Trained in the <a href="https://www.credly.com/badges/5d859225-c73f-42c8-a2f3-ca9c68e569fe/public_url">Co-Active model</a>
-        through an <a href="https://coachingfederation.org/for-coach-educators/icf-accreditation/level-2/">ICF Level 2 accredited</a> program.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ site.calendly }}">Book a free intro call</a>
-        <a class="btn btn--outline" href="#who">Who's it for?</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--band" id="who" aria-labelledby="who-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">Who it's for</p>
-        <h2 id="who-title">You don't have to fit a profile.</h2>
-      </header>
-
-      <ul class="card-grid" role="list">
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="wrench" %}</span>
-          <h3 class="card__title">Stuck</h3>
-          <p class="card__text">You know something needs to change, or you keep hitting the same wall. I help you figure out what's in the way and start moving again.</p>
-        </li>
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="compass" %}</span>
-          <h3 class="card__title">Starting something new</h3>
-          <p class="card__text">A new job, a career change, a new season of life. I help you find your footing and decide what comes next.</p>
-        </li>
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="sprout" %}</span>
-          <h3 class="card__title">Ready for more</h3>
-          <p class="card__text">Things are good, and you want to go bigger. I help you work out what more looks like and take the first step.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="session-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">What a session feels like</p>
-        <h2 id="session-title">Less advice. More clarity.</h2>
-      </header>
-      <div class="why__body story">
-        <p>
-          Sessions are one on one with me. Bring whatever is on your mind,
-          even if it's still a mess. We go at your pace.
-        </p>
-        <p>
-          I don't hand you a plan or tell you what to do. I slow things down,
-          ask better questions, and stay with you until something shifts.
-          Sometimes you leave with something to try. Sometimes you just said
-          the thing out loud for the first time. Next time, you share what
-          you learned.
-        </p>
-        <p>
-          An engagement is usually six sessions, built around a goal you
-          pick. The aim is that you notice a real shift by the end.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--band" id="fit" aria-labelledby="fit-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">Fit</p>
-        <h2 id="fit-title">An honest look at who this works for.</h2>
-      </header>
-
-      <div class="split">
-        <div class="panel">
-          <h3>Good fit</h3>
-          <ul class="ticks">
-            <li>You're ready to put real time and effort into it.</li>
-            <li>You'll try things between sessions and share what you learned.</li>
-            <li>You want someone in your corner who will cheer you on and still ask the hard questions.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Not a fit</h3>
-          <ul class="ticks ticks--no">
-            <li>You want someone to hand you the answers.</li>
-            <li>You want to talk about change without trying anything different.</li>
-            <li>You're looking for therapy or mental health treatment. Coaching isn't that.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="start-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">How it starts</p>
-        <h2 id="start-title">Three steps, no pressure.</h2>
-      </header>
-
-      <ol class="steps">
-        <li>
-          <h3>A free 30 minute call</h3>
-          <p>No commitment, no agenda. Share what's going on and see whether it feels like a fit.</p>
-        </li>
-        <li>
-          <h3>Pick a package</h3>
-          <p>Most people start with three or six sessions.</p>
-        </li>
-        <li>
-          <h3>Do the work</h3>
-          <p>Sessions are where we think it through. The change happens in the days between.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  {% include contact-form.html
-     eyebrow="Coaching"
-     topic="Coaching"
-     email_subject="Coaching" %}
-
-</div>
+{%- comment -%}
+  The coaching page became the homepage (Dan, 2026-12-30). This forwards to
+  it. Keep it: the QR code on the Wheel of Life PDF and links Dan has shared
+  open this address. If coaching gets its own page or site again, it goes here.
+{%- endcomment -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <script>
+    location.replace("{{ '/' | relative_url }}" + location.search + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
+</head>
+<body>
+  <p><a href="{{ '/' | relative_url }}">Go to {{ site.title }}</a></p>
+</body>
+</html>

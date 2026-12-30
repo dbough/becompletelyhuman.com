@@ -1,0 +1,118 @@
+// Coaching pages (home, Offerings, Schedule, FAQ, Resources): the content sits
+// in one column centered on the page, and the text inside it is left-aligned
+// (Dan, 2026-12-30: "the content should be centered, but the text should be
+// left aligned where it makes sense"). Everything in the column shares the same
+// left and right edges. The home hero is wider, for the photo.
+// The unlinked pages (Tech Consulting, Content Creation, media kit) keep their
+// own centered layout.
+$column: 760px;
+
+.coach {
+  .hero--page > .container,
+  .section > .container {
+    max-width: calc(#{$column} + 2 * var(--gutter));
+  }
+
+  .hero,
+  .section__header,
+  .note,
+  .contact,
+  .contact__thanks {
+    text-align: left;
+  }
+
+  .hero__title,
+  .hero__lede,
+  .section__header,
+  .note,
+  .prose,
+  .story,
+  .faq,
+  .split,
+  .steps,
+  .offers,
+  .panel--narrow,
+  .contact,
+  .contact__form,
+  .contact__thanks,
+  .contact p:not(.eyebrow) {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .hero--page .hero__title {
+    max-width: 22ch;
+  }
+
+  // A page that opens on its content instead of a hero (Offerings).
+  .section--top {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 0;
+
+    .section__header {
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      margin-bottom: 0;
+      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+    }
+  }
+
+  // A short closing call to action reads better centered.
+  .section--cta {
+    .section__header,
+    .prose--center {
+      text-align: center;
+    }
+
+    .section__header {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  // "Who it's for" cards: stacked rows, icon beside the text, so they keep to
+  // the column.
+  .card-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .card__text {
+    margin: 0;
+  }
+}
+
+@media (min-width: 560px) {
+  .coach .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+
+  .coach .card__icon {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+}
+
+// Phones: Dan's photo and name share one row above the headline.
+@media (max-width: 860px) {
+  .coach .hero--photo .hero__inner {
+    justify-items: start;
+  }
+
+  .coach .hero__figure {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .coach .hero__name {
+    margin-top: 0;
+  }
+}

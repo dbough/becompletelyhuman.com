@@ -10,5 +10,6 @@
 @use "solution"; // solution subpages, scoped under .solution
 @use "pillar"; // pillar pages and the media kit, scoped under .pillar
 @use "onesheet"; // media kit PDF source page, scoped under .onesheet
+@use "coach"; // left-aligned layout for the coaching pages, scoped under .coach
 @use "print"; // print and Save as PDF (the media kit)
 @use "switcher"; // draft-only: delete this line with the theme switcher

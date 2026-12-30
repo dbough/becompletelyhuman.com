@@ -94,7 +94,7 @@
 }
 
 // The page you're on: white text with an Ember underline.
-.site-nav__link[aria-current="page"] {
+.site-nav__link[aria-current] {
   color: var(--heading);
   text-decoration: underline;
   text-decoration-color: var(--accent);
