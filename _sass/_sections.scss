@@ -52,6 +52,17 @@
   letter-spacing: -0.035em;
 }
 
+// Offerings, Schedule, FAQ and Resources: a shorter hero with no big logo, so
+// the page gets to the point. The header carries the mark.
+.hero--page {
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(3rem, 7vw, 5rem);
+}
+
+.hero--page .hero__title {
+  max-width: 20ch;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+
 .hero__lede {
   max-width: 640px;
   margin: 0 auto 2.25rem;

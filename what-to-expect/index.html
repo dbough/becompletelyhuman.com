@@ -12,9 +12,8 @@ permalink: /what-to-expect/
 {%- endcomment -%}
 <div class="pillar">
 
-  <section class="hero hero--logo" aria-labelledby="hero-title">
+  <section class="hero hero--page" aria-labelledby="hero-title">
     <div class="container hero__inner">
-      {% include hero-logo.html %}
       <p class="eyebrow">Before We Start</p>
       <h1 id="hero-title" class="hero__title">What to Expect When Working With Me</h1>
       <p class="hero__lede">
@@ -29,7 +28,9 @@ permalink: /what-to-expect/
         It won't cover everything, of course. If you still have questions, an intro call is a
         great place to ask them.
       </p>
-    
+      <div class="hero__actions">
+        <a class="btn btn--outline" href="#faq">Go to the FAQ<span aria-hidden="true">&nbsp;↓</span></a>
+      </div>
     </div>
   </section>
 
@@ -313,6 +314,6 @@ permalink: /what-to-expect/
     </div>
   </section>
 
-  {% include contact-form.html eyebrow="Coaching" topic="Coaching" email_subject="Coaching" %}
+  {% include contact-form.html topic="Coaching" email_subject="Coaching" %}
 
 </div>

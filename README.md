@@ -8,12 +8,13 @@ The homepage for Completely Human LLC. The site lives at **becompletelyhuman.com
 |---|---|
 | Coming-soon page on/off, its eyebrow and message | `_config.yml` (`coming_soon`) and `_includes/coming-soon.html` |
 | Full homepage copy | `_includes/home.html` |
-| Coaching "Who it's for" cards (homepage and /coaching/) | `_data/categories.yml` |
+| Coaching "Who it's for" cards (homepage) | `_data/categories.yml` |
 | Accent palettes | `_data/palettes.yml` |
 | Default accent, theme switcher on/off | `_config.yml` (`accent`, `theme_switcher`) |
 | Hero headline (pick 1, 2, or 3) and eyebrow | `_config.yml` (`hero`) |
 | Contact email | `_config.yml` (`email`) |
-| Page copy (hero text, Why, Contact) | `index.html` |
+| Offerings, Schedule, FAQ, Resources | `offerings/`, `schedule/`, `what-to-expect/`, `resources/` |
+| /coaching/ (forwards to the homepage, keep it) | `coaching/index.html` |
 | Header / footer | `_includes/header.html`, `_includes/footer.html` |
 | Styles | `_sass/` (`_tokens.scss` holds the base colors) |
 | Logo and favicon | `assets/img/logo.svg` (large), `assets/img/logo-small.svg` (header), `assets/img/apple-touch-icon.png`, and `favicon.ico` at the root. All from Dan's Canva mark set (2026-12-13). The brand name is plain Inter, "Human" in Ember (script glyphs dropped 2026-12-13) |

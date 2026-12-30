@@ -1,191 +1,24 @@
 ---
-layout: default
-title: Coaching
-description: >-
-  Life coaching for anyone who wants to grow. One on one sessions with Dan
-  Bough, starting with a free 30 minute call. No commitment, no agenda.
 permalink: /coaching/
 ---
-<div class="pillar">
-
-  <section class="hero hero--fold hero--logo" aria-labelledby="hero-title">
-    <div class="container hero__inner">
-      {% include hero-logo.html %}
-      <p class="eyebrow">Coaching</p>
-      <h1 id="hero-title" class="hero__title">Grow on your own terms.</h1>
-      <p class="hero__lede">
-        Something needs to change, and you get to decide what. I partner with
-        you, bring radical curiosity, and keep the goals, the agenda and the
-        topics in your hands.
-      </p>
-      <p class="hero__cred">
-        Trained in the <a href="https://www.credly.com/badges/5d859225-c73f-42c8-a2f3-ca9c68e569fe/public_url">Co-Active model</a>
-        through an <a href="https://coachingfederation.org/for-coach-educators/icf-accreditation/level-2/">ICF Level 2 accredited</a> program.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ site.calendly }}">Book a free intro call</a>
-        <a class="btn btn--outline" href="#who">Who's it for?</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="who" aria-labelledby="who-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">Who it's for</p>
-        <h2 id="who-title">You don't have to fit a profile.</h2>
-        <p>If something here is resonating, that's enough.</p>
-      </header>
-
-      <ul class="card-grid" role="list">
-        {%- for item in site.data.categories %}
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name=item.icon %}</span>
-          <h3 class="card__title">{{ item.name }}</h3>
-          <p class="card__text">{{ item.description }}</p>
-        </li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--band" id="work" aria-labelledby="work-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">The work</p>
-        <h2 id="work-title">What we dig into together.</h2>
-        <p>Every conversation is its own thing, but some themes come up again and again.</p>
-      </header>
-      <div class="panel panel--narrow">
-        <ul class="ticks">
-          <li>Where you're fulfilled, and where you're not</li>
-          <li>Your values, and how they show up (or don't) in your life</li>
-          <li>A healthier relationship with self-doubt</li>
-          <li>Trusting your wisest self, so you aren't living by other people's expectations</li>
-          <li>What lights you up, and how to make more room for it</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="session-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">What a session feels like</p>
-        <h2 id="session-title">Less advice. More clarity.</h2>
-      </header>
-      <div class="why__body story">
-        <p>
-          Sessions are one on one with me. Bring whatever is on your mind,
-          even if it's still a mess. We go at your pace.
-        </p>
-        <p>
-          I don't hand you a plan or tell you what to do. I slow things down,
-          ask better questions, and stay with you until something shifts.
-          Sometimes you leave with something to try. Sometimes you just said
-          the thing out loud for the first time. Next time, you share what
-          you learned.
-        </p>
-        <p>
-          A typical engagement is 8 sessions over 16 weeks, 45 minutes every
-          two weeks. The aim is that you notice a real shift by the end.
-        </p>
-        <p><a href="{{ '/what-to-expect/' | relative_url }}">See what to expect when working with me</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--band" id="fit" aria-labelledby="fit-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">Fit</p>
-        <h2 id="fit-title">An honest look at who this works for.</h2>
-      </header>
-
-      <div class="split">
-        <div class="panel">
-          <h3>Good fit</h3>
-          <ul class="ticks">
-            <li>You're ready to put real time and effort into it.</li>
-            <li>You'll try things between sessions and share what you learned.</li>
-            <li>You want someone in your corner who will cheer you on and still ask the hard questions.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Not a fit</h3>
-          <ul class="ticks ticks--no">
-            <li>You want someone to hand you the answers.</li>
-            <li>You want to talk about change without trying anything different.</li>
-            <li>You're looking for therapy or mental health treatment. Coaching isn't that.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="start-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">How it starts</p>
-        <h2 id="start-title">Three steps, no pressure.</h2>
-      </header>
-
-      <ol class="steps">
-        <li>
-          <h3>A free 30 minute call</h3>
-          <p>No commitment, no agenda. Share what's going on and see whether it feels like a fit. <a class="nowrap" href="{{ '/schedule/' | relative_url }}">Find a time</a></p>
-        </li>
-        <li>
-          <h3>Pick what fits</h3>
-          <p>Usually that's the 8-session engagement. If it doesn't fit, we figure out something that does. <a class="nowrap" href="{{ '/offerings/' | relative_url }}">See the offerings</a></p>
-        </li>
-        <li>
-          <h3>Do the work</h3>
-          <p>Sessions are where we think it through. The change happens in the days between.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--band" id="more" aria-labelledby="more-title">
-    <div class="container">
-      <header class="section__header">
-        <p class="eyebrow">Look around</p>
-        <h2 id="more-title">Where do you want to go next?</h2>
-      </header>
-
-      <ul class="card-grid card-grid--two" role="list">
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="compass" %}</span>
-          <h3 class="card__title">Offerings</h3>
-          <p class="card__text">The 8-session engagement, and what we can do if that doesn't quite fit.</p>
-          <a class="card__link" href="{{ '/offerings/' | relative_url }}">See the offerings<span class="card__arrow" aria-hidden="true">→</span></a>
-        </li>
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="message-circle" %}</span>
-          <h3 class="card__title">What to expect and FAQ</h3>
-          <p class="card__text">How I coach, what a session looks like, and answers to common questions.</p>
-          <a class="card__link" href="{{ '/what-to-expect/' | relative_url }}">Read what to expect<span class="card__arrow" aria-hidden="true">→</span></a>
-        </li>
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="hourglass" %}</span>
-          <h3 class="card__title">Schedule</h3>
-          <p class="card__text">Book a free intro call, or your next session if you're already a client.</p>
-          <a class="card__link" href="{{ '/schedule/' | relative_url }}">Find a time<span class="card__arrow" aria-hidden="true">→</span></a>
-        </li>
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="heart-handshake" %}</span>
-          <h3 class="card__title">Resources</h3>
-          <p class="card__text">Materials to support your coaching work, like the Wheel of Life.</p>
-          <a class="card__link" href="{{ '/resources/' | relative_url }}">See the resources<span class="card__arrow" aria-hidden="true">→</span></a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  {% include contact-form.html
-     eyebrow="Coaching"
-     topic="Coaching"
-     email_subject="Coaching" %}
-
-</div>
+{%- comment -%}
+  The coaching page became the homepage (Dan, 2026-12-30). This forwards to
+  it. Keep it: the QR code on the Wheel of Life PDF and links Dan has shared
+  open this address. If coaching gets its own page or site again, it goes here.
+{%- endcomment -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <script>
+    location.replace("{{ '/' | relative_url }}" + location.search + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
+</head>
+<body>
+  <p><a href="{{ '/' | relative_url }}">Go to {{ site.title }}</a></p>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {%- comment -%}
   Contact section with the Formspree form, used at the bottom of every page
-  (homepage, Coaching, Content Creation, media kit, Tech Consulting) so
+  (coaching pages and the unlinked ones) so
   visitors never get sent to another page to say hello. Always id="contact",
   so the header's Contact button scrolls to it on any page.
   Params:
@@ -8,6 +8,8 @@
                           "Let's talk." with no text under it (Dan, 2026-12-01).
     topic                 Topic preselected in the dropdown (default "Something else").
     email_subject         Subject for the mailto link under the form.
+  On coaching pages there is no dropdown: the whole site is about coaching
+  (Dan, 2026-12-30), so the topic is sent along quietly.
   A ?topic= in the URL still overrides the preselected topic.
 {%- endcomment -%}
 {%- assign topic = include.topic | default: "Something else" -%}
@@ -41,6 +43,9 @@
               <label for="c-email">Email</label>
               <input id="c-email" name="email" type="email" autocomplete="email" required>
             </div>
+            {%- if topic == "Coaching" %}
+            <input type="hidden" name="topic" value="Coaching">
+            {%- else %}
             <div class="form-field form-field--full">
               <label for="c-topic">What can I help with?</label>
               <select id="c-topic" name="topic">
@@ -49,6 +54,7 @@
                 {%- endfor %}
               </select>
             </div>
+            {%- endif %}
             <div class="form-field form-field--full">
               <label for="c-message">Message</label>
               <textarea id="c-message" name="message" required></textarea>

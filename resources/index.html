@@ -12,9 +12,8 @@ noindex: true
 {%- endcomment -%}
 <div class="pillar">
 
-  <section class="hero hero--logo" aria-labelledby="hero-title">
+  <section class="hero hero--page" aria-labelledby="hero-title">
     <div class="container hero__inner">
-      {% include hero-logo.html %}
       <p class="eyebrow">Client Resources</p>
       <h1 id="hero-title" class="hero__title">Resources</h1>
       <p class="hero__lede">Materials to support your coaching work. Download or open any of these as you need them.</p>
@@ -29,7 +28,7 @@ noindex: true
     </div>
   </section>
 
-  {% include contact-form.html eyebrow="Coaching" topic="Coaching" email_subject="Coaching" %}
+  {% include contact-form.html topic="Coaching" email_subject="Coaching" %}
 
   <script>
     document.querySelectorAll("[data-copy]").forEach(function (b) {

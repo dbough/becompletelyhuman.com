@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------
-# "Who it's for" coaching cards, shown in this order on the homepage and
-# on /coaching/. Edit here and both pages change.
+# "Who it's for" coaching cards, shown in this order on the
+# homepage.
 #
 # Fields:
 #   name         Card title
