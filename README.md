@@ -8,7 +8,7 @@ The homepage for Completely Human LLC. The site lives at **becompletelyhuman.com
 |---|---|
 | Coming-soon page on/off, its eyebrow and message | `_config.yml` (`coming_soon`) and `_includes/coming-soon.html` |
 | Full homepage copy | `_includes/home.html` |
-| Category cards (add, remove, reorder, links) | `_data/categories.yml` |
+| Coaching "Who it's for" cards (homepage and /coaching/) | `_data/categories.yml` |
 | Accent palettes | `_data/palettes.yml` |
 | Default accent, theme switcher on/off | `_config.yml` (`accent`, `theme_switcher`) |
 | Hero headline (pick 1, 2, or 3) and eyebrow | `_config.yml` (`hero`) |

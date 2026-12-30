@@ -1,41 +1,32 @@
 # ---------------------------------------------------------------
-# Category cards on the homepage, shown in this order.
+# "Who it's for" coaching cards, shown in this order on the homepage and
+# on /coaching/. Edit here and both pages change.
 #
 # Fields:
 #   name         Card title
-#   icon         Name of a line icon in _includes/icon.html (heart-handshake,
-#                laptop, compass, sprout, wrench, video, mail). Decorative, hidden from screen readers.
+#   icon         Name of a line icon in _includes/icon.html. Decorative,
+#                hidden from screen readers.
 #   description  One to three short sentences
-#   link         Optional. Full URL or a site path like /coaching/. Leave blank and the
-#                card points to the contact section instead.
-#   link_label   Optional. Button text when there's a link.
 #
-# To add a category, copy a block, paste it where you want it, edit.
-# Keep stealth projects out of here. Describe the category, not the project.
+# Until 2026-12-30 this file held the three pillar cards (Coaching, Tech
+# Consulting, Content Creation). They are in the git history if another
+# line of work comes back.
 # ---------------------------------------------------------------
 
-- name: Coaching
-  icon: heart-handshake
+- name: Stuck
+  icon: wrench
   description: >-
-    Life coaching for anyone looking to grow. I'll partner with you, be your
-    biggest supporter and fan, and help you get where you want to go.
-  link: /coaching/
-  link_label: Learn more
+    You know something needs to change, or you keep hitting the same wall.
+    I help you figure out what's in the way and start moving again.
 
-- name: Tech Consulting
-  icon: laptop
+- name: Starting something new
+  icon: compass
   description: >-
-    Twenty-plus years in tech, from support and networks to software and
-    engineering leadership, put to work for you and your business. You know
-    your business, I know the tech. I help you save time and money,
-    including with AI and the tools you already use.
-  link: /tech-consulting/
-  link_label: Learn more
+    A new job, a career change, a new season of life. I help you find your
+    footing and decide what comes next.
 
-- name: Content Creation
-  icon: video
+- name: Ready for more
+  icon: sprout
   description: >-
-    Reach more people. Videos and short-form content for brands that want
-    to get in front of the audience I'm building. Made by a real person.
-  link: /content-creation/
-  link_label: Learn more
+    Things are good, and you want to go bigger. I help you work out what
+    more looks like and take the first step.

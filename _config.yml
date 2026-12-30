@@ -10,8 +10,8 @@ connect_link: false
 title: Completely Human
 legal_name: Completely Human LLC
 description: >-
-  Coaching, tech consulting, and content creation from Dan Bough, done the
-  completely human way.
+  Life coaching with Dan Bough, done the completely human way. Start with a
+  free 30 minute call.
 
 url: "https://becompletelyhuman.com"
 baseurl: ""
@@ -41,14 +41,14 @@ google_analytics: G-2Z4TLY6ER8
 # ---------------------------------------------------------------
 coming_soon:
   enabled: false
-  eyebrow: Coaching · Consulting · Software · Content
+  eyebrow: Life Coaching # also shown on /connect/
 
 # ---------------------------------------------------------------
 # Hero headline (full site). Pick one by number (1, 2, or 3).
 # ---------------------------------------------------------------
 hero:
   pick: 1
-  eyebrow: Coaching · Tech Consulting · Content Creation
+  eyebrow: Life Coaching
   headlines:
     - "Let's get you growing."
     - "Real work from someone who's still figuring it out."

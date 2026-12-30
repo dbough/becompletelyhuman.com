@@ -37,21 +37,13 @@ permalink: /coaching/
       </header>
 
       <ul class="card-grid" role="list">
+        {%- for item in site.data.categories %}
         <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="wrench" %}</span>
-          <h3 class="card__title">Stuck</h3>
-          <p class="card__text">You know something needs to change, or you keep hitting the same wall. I help you figure out what's in the way and start moving again.</p>
+          <span class="card__icon" aria-hidden="true">{% include icon.html name=item.icon %}</span>
+          <h3 class="card__title">{{ item.name }}</h3>
+          <p class="card__text">{{ item.description }}</p>
         </li>
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="compass" %}</span>
-          <h3 class="card__title">Starting something new</h3>
-          <p class="card__text">A new job, a career change, a new season of life. I help you find your footing and decide what comes next.</p>
-        </li>
-        <li class="card">
-          <span class="card__icon" aria-hidden="true">{% include icon.html name="sprout" %}</span>
-          <h3 class="card__title">Ready for more</h3>
-          <p class="card__text">Things are good, and you want to go bigger. I help you work out what more looks like and take the first step.</p>
-        </li>
+        {%- endfor %}
       </ul>
     </div>
   </section>

@@ -11,7 +11,9 @@
   A ?topic= in the URL still overrides the preselected topic.
 {%- endcomment -%}
 {%- assign topic = include.topic | default: "Something else" -%}
-{%- assign topics = "Coaching,Tech Consulting,Content Creation,Something else" | split: "," -%}
+{%- assign topics = "Coaching,Something else" | split: "," -%}
+{%- comment -%} The unlinked pages (Tech Consulting, Content Creation, media kit) still offer their own topic on their own form. {%- endcomment -%}
+{%- unless topics contains topic -%}{%- assign topics = topics | unshift: topic -%}{%- endunless -%}
 <section class="section no-print" id="contact" aria-labelledby="contact-title">
   <div class="container">
     <div class="contact">
