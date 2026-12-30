@@ -1,0 +1,125 @@
+// Coaching pages (home, Offerings, Schedule, FAQ, Resources): everything lines
+// up on the left edge of the container (Dan, 2026-12-30: "Too much
+// centering"). Text sections put the heading in the left column and the
+// content in the right one, so wide screens don't leave half the page empty.
+// The unlinked pages (Tech Consulting, Content Creation, media kit) keep their
+// own centered layout.
+$wide: 861px;
+
+.coach {
+  .hero,
+  .section__header,
+  .prose--center,
+  .contact__thanks,
+  .contact {
+    text-align: left;
+  }
+
+  .hero__title,
+  .hero__lede,
+  .section__header,
+  .note,
+  .prose,
+  .story,
+  .split,
+  .steps,
+  .offers,
+  .panel--narrow,
+  .contact p:not(.eyebrow) {
+    margin-inline: 0;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .note {
+    text-align: left;
+  }
+
+  .hero--page .hero__title {
+    max-width: 22ch;
+  }
+
+  // The glow follows the words.
+  .hero--page::before {
+    inset: -40% 30% auto -30%;
+  }
+
+  .split {
+    max-width: none;
+  }
+
+  .hero .split {
+    max-width: 860px;
+  }
+}
+
+@media (min-width: $wide) {
+  .coach .container--side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    column-gap: 4rem;
+    align-items: start;
+
+    > * {
+      grid-column: 2;
+      max-width: none;
+    }
+
+    > .section__header {
+      grid-column: 1;
+      margin-bottom: 0;
+    }
+  }
+
+  // Contact: heading and email line on the left, form on the right.
+  .coach .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4rem;
+    max-width: none;
+
+    > .eyebrow,
+    > h2,
+    > .contact__address {
+      grid-column: 1;
+    }
+
+    > .contact__address {
+      grid-row: 3;
+      margin-top: 0;
+    }
+
+    > .contact__form,
+    > .contact__thanks {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      width: 100%;
+      max-width: none;
+    }
+  }
+}
+
+// Phones: Dan's photo and name share one row above the headline.
+@media (max-width: 860px) {
+  .coach .hero--photo .hero__inner {
+    justify-items: start;
+  }
+
+  .coach .hero__figure {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .coach .hero__name {
+    margin-top: 0;
+  }
+}
+
+body:has(.coach) .site-footer__inner {
+  align-items: flex-start;
+  text-align: left;
+}

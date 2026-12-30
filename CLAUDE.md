@@ -10,6 +10,7 @@ Jekyll 4 site on GitHub Pages (deployed by `.github/workflows/pages.yml`). Full 
 - `/coaching/` only forwards to the home page. Keep it: the Wheel of Life QR code and links Dan has shared open it.
 - One menu, no second row: Offerings, Schedule, FAQ (`/what-to-expect/`), Resources, and the Contact button. The logo goes home.
 - No coaching page has the big hero logo. Offerings, Schedule, FAQ and Resources use the shorter `.hero--page`.
+- Left-aligned, not centered (Dan, 2026-12-30: "Too much centering"). On the coaching pages everything starts at the container's left edge, phones included. Text sections use `container--side`: heading in the left column, content in the right. Styles are in `_sass/_coach.scss`, scoped under `.coach`. The unlinked pages, /connect/ and /qr/ keep their centered layout.
 - The coaching contact forms have no topic dropdown (topic "Coaching" is sent hidden) and the eyebrow "Contact". The unlinked pages keep their dropdown.
 - The site advertises coaching only. Do not advertise tech consulting or content creation on the homepage, in the nav, in site descriptions or on `/connect/`.
 - `/tech-consulting/`, `/content-creation/` and `/media-kit/` are kept live but unlinked and `noindex`, so links Dan already shared (like the media kit for sponsors) still work. Their contact forms still offer their own topic; every other form offers Coaching and Something else. Do not delete them without asking.
