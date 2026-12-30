@@ -8,7 +8,6 @@
                           "Let's talk." with no text under it (Dan, 2026-12-01).
     topic                 Topic preselected in the dropdown (default "Something else").
     email_subject         Subject for the mailto link under the form.
-    ask_org               true adds a required "Organization or venue" field (workshop).
   A ?topic= in the URL still overrides the preselected topic.
 {%- endcomment -%}
 {%- assign topic = include.topic | default: "Something else" -%}
@@ -42,12 +41,6 @@
               <label for="c-email">Email</label>
               <input id="c-email" name="email" type="email" autocomplete="email" required>
             </div>
-            {%- if include.ask_org %}
-            <div class="form-field form-field--full">
-              <label for="c-org">Organization or venue</label>
-              <input id="c-org" name="organization" type="text" autocomplete="organization" required>
-            </div>
-            {%- endif %}
             <div class="form-field form-field--full">
               <label for="c-topic">What can I help with?</label>
               <select id="c-topic" name="topic">
