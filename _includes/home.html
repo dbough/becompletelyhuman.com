@@ -1,34 +1,38 @@
 {%- comment -%}
   The whole coaching pitch on one page (Dan, 2026-12-30: the site is all
-  about coaching). Order: hero, How I can help, The work, a session, Dan's
-  story (About in the menu), fit, how it starts, contact form. /coaching/
-  forwards here.
+  about coaching). Order: hero, How I can help, The work, a session, fit,
+  how it starts, contact form. /coaching/ forwards here. Dan's story (About)
+  came off on 2026-12-30 at Dan's request; it's in git at 0c8125b.
 {%- endcomment -%}
 {%- assign headline_index = site.hero.pick | minus: 1 -%}
 <div class="pillar home">
 
-<section class="hero hero--fold hero--logo" aria-labelledby="hero-title">
+<section class="hero hero--fold hero--photo" aria-labelledby="hero-title">
   <div class="container hero__inner">
-    {% include hero-logo.html %}
-    {% include eyebrow-list.html text=site.hero.eyebrow %}
-    <h1 id="hero-title" class="hero__title">{{ site.hero.headlines[headline_index] }}</h1>
-    <p class="hero__lede">
-      Coaching to help you reach your goals, whether you're stuck, starting
-      something new, or ready for more. All of it done the completely human
-      way.
-    </p>
-    <p class="hero__cred">
-      Trained in the <a href="https://www.credly.com/badges/5d859225-c73f-42c8-a2f3-ca9c68e569fe/public_url">Co-Active model</a>
-      through an <a href="https://coachingfederation.org/for-coach-educators/icf-accreditation/level-2/">ICF Level 2 accredited</a> program.
-    </p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="{{ site.calendly }}">Book a free intro call</a>
-      <a class="btn btn--outline" href="#what">See how I can help<span aria-hidden="true">&nbsp;↓</span></a>
+    <div class="hero__text">
+      {% include eyebrow-list.html text=site.hero.eyebrow %}
+      <h1 id="hero-title" class="hero__title">{{ site.hero.headlines[headline_index] }}</h1>
+      <p class="hero__lede">
+        Coaching to help you reach your goals, whether you're stuck, starting
+        something new, or ready for more. All of it done the completely human
+        way.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ site.calendly }}">Book a free intro call</a>
+        <a class="btn btn--outline" href="#what">See how I can help<span aria-hidden="true">&nbsp;↓</span></a>
+      </div>
     </div>
+    <figure class="hero__figure">
+      <img class="hero__photo" src="{{ '/assets/img/dan-headshot.jpg' | relative_url }}" alt="Dan Bough" width="640" height="640">
+      <figcaption>
+        <span class="hero__name">Dan Bough</span>
+        <a class="hero__role" href="https://www.credly.com/badges/5d859225-c73f-42c8-a2f3-ca9c68e569fe/public_url">Co-Active Coach (CAP)</a>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section" id="what" aria-labelledby="what-title">
+<section class="section section--band" id="what" aria-labelledby="what-title">
   <div class="container">
     <header class="section__header">
       <p class="eyebrow">How I can help</p>
@@ -54,7 +58,7 @@
   </div>
 </section>
 
-<section class="section section--band" id="work" aria-labelledby="work-title">
+<section class="section" id="work" aria-labelledby="work-title">
   <div class="container">
     <header class="section__header">
       <p class="eyebrow">The work</p>
@@ -73,7 +77,7 @@
   </div>
 </section>
 
-<section class="section" id="session" aria-labelledby="session-title">
+<section class="section section--band" id="session" aria-labelledby="session-title">
   <div class="container">
     <header class="section__header">
       <p class="eyebrow">What a session feels like</p>
@@ -96,58 +100,6 @@
         two weeks. The aim is that you notice a real shift by the end.
       </p>
       <p><a href="{{ '/what-to-expect/' | relative_url }}">See what to expect when working with me</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="section section--band" id="why" aria-labelledby="why-title">
-  <div class="container why">
-    <header class="why__header">
-      <p class="eyebrow">Why Completely Human</p>
-      <h2 id="why-title">Because nobody does their best work pretending.</h2>
-    </header>
-
-    <div class="why__body">
-      <img class="why__photo" src="{{ '/assets/img/dan-headshot.jpg' | relative_url }}" alt="Dan Bough" width="640" height="640" loading="lazy">
-      <p>
-        I wanted to be a comic book artist. I started out flipping burgers and
-        stocking shelves, failed out of three colleges, and spent my twenties
-        bouncing between accounting, sociology, and zookeeping before I landed
-        in tech. I've now spent more than twenty years there: tech support, networks,
-        phone systems, contact centers, sysadmin work, and thirteen years
-        building software and leading engineering teams.
-      </p>
-      <p>
-        Leading teams taught me that the people are the hard part, and the
-        part that matters most. Helping people grow is the work I kept coming
-        back to, so now I do it as a coach.
-      </p>
-      <p>
-        Then my career got turned upside down. Instead of hiding that, I
-        started talking about it on camera, one human talking to another.
-        Figuring out what comes next, out loud, turned into an audience.
-      </p>
-      <p>
-        None of it was a straight line, and every detour taught me something
-        I still use. I know what it's like to succeed by most measures and
-        still feel like something important is missing.
-      </p>
-      <p>
-        I'm a husband, a girl dad, a cancer survivor, and a person of
-        faith. I listen well, ask questions that matter, and
-        genuinely care about the people I sit with.
-      </p>
-      <p>
-        To me, being completely human means showing up as who you are,
-        without the fear of being judged or seen as less. People do their
-        best work when they can be themselves, and that's how I work with
-        you.
-      </p>
-      <p>
-        My goal is to help you be successful, and being completely human is
-        how I do it.
-      </p>
-      <p class="why__sign">Dan <span>Bough</span>, founder</p>
     </div>
   </div>
 </section>

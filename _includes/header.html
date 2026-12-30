@@ -1,16 +1,14 @@
 {%- comment -%}
-  One menu for the whole site (Dan, 2026-12-30): About goes to Dan's story on
-  the homepage, then a link for each page, and Contact scrolls to the contact
+  One menu for the whole site (Dan, 2026-12-30): a link for each page, and Contact scrolls to the contact
   form at the bottom of the current page. The logo goes home. Tech Consulting,
   Content Creation and the media kit are still live but unlinked. On phones
   the links sit behind a menu (three-line) button.
 {%- endcomment -%}
 {%- assign contact_pages = "/,/offerings/,/schedule/,/what-to-expect/,/resources/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
 {%- comment -%} Pages whose hero shows the big logo (_includes/hero-logo.html). On these, the header mark stays hidden until that logo scrolls away. {%- endcomment -%}
-{%- assign hero_logo_pages = "/,/content-creation/,/tech-consulting/" | split: "," -%}
+{%- assign hero_logo_pages = "/content-creation/,/tech-consulting/" | split: "," -%}
 {%- assign menu = "Offerings|/offerings/,Schedule|/schedule/,FAQ|/what-to-expect/,Resources|/resources/" | split: "," -%}
 {%- if contact_pages contains page.url -%}{%- assign contact_href = "#contact" -%}{%- else -%}{%- assign contact_href = "/#contact" -%}{%- endif -%}
-{%- if page.url == "/" -%}{%- assign about_href = "#why" -%}{%- else -%}{%- assign about_href = "/#why" -%}{%- endif -%}
 <header class="site-header{% if hero_logo_pages contains page.url %} site-header--hero-logo{% endif %}" data-site-header>
   <div class="container site-header__inner">
     <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
@@ -21,7 +19,6 @@
     <nav class="site-nav" aria-label="Main" data-nav>
       <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-nav-toggle><svg class="site-nav__icon site-nav__icon--open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="site-nav__icon site-nav__icon--close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="site-nav__menu" id="site-menu">
-        <a class="site-nav__link" href="{{ about_href }}">About</a>
         {%- for m in menu -%}{%- assign item = m | split: "|" %}
         <a class="site-nav__link" href="{{ item[1] | relative_url }}"{% if page.url == item[1] %} aria-current="page"{% endif %}>{{ item[0] }}</a>
         {%- endfor %}

@@ -52,6 +52,88 @@
   letter-spacing: -0.035em;
 }
 
+// Homepage hero: words on the left, Dan's photo on the right. On phones the
+// photo sits on top, smaller, so it's still on the first screen.
+.pillar .hero--photo {
+  padding-block: clamp(1rem, 4vh, 4rem);
+}
+
+.hero--photo .hero__inner {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+}
+
+.hero__figure {
+  order: -1;
+  margin: 0;
+}
+
+.hero__photo {
+  display: block;
+  width: clamp(96px, 19vh, 170px);
+  height: auto;
+  margin-inline: auto;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+}
+
+.hero__name {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.hero__role {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  text-decoration-color: var(--accent);
+}
+
+.hero__role:hover {
+  color: var(--heading);
+}
+
+.hero--photo .hero__lede {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 861px) {
+  .hero--photo .hero__inner {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .hero--photo .hero__title,
+  .hero--photo .hero__lede {
+    margin-inline: 0;
+  }
+
+  .hero--photo .hero__title {
+    font-size: clamp(3rem, 5.6vw, 4.5rem);
+  }
+
+  .hero--photo .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .hero__figure {
+    order: 0;
+    text-align: center;
+  }
+
+  .hero__photo {
+    width: min(100%, 340px, 46vh);
+  }
+
+  .hero__name {
+    margin-top: 1rem;
+  }
+}
+
 // Offerings, Schedule, FAQ and Resources: a shorter hero with no big logo, so
 // the page gets to the point. The header carries the mark.
 .hero--page {
@@ -146,35 +228,12 @@
   text-decoration-color: currentColor;
 }
 
-// Why
-.why {
-  display: grid;
-  gap: 2rem 4rem;
-}
-
-@media (min-width: 860px) {
-  .why {
-    grid-template-columns: 1fr 1.5fr;
-    align-items: start;
-  }
-
-  .why__header {
-    position: sticky;
-    top: 110px;
-  }
-}
-
+// Story text with an Ember rule on the left.
 .why__body {
   max-width: 640px;
   padding-left: 1.5rem;
   border-left: 3px solid var(--accent);
   font-size: 1.125rem;
-}
-
-.why__sign {
-  margin: 1.75rem 0 0;
-  color: var(--heading);
-  font-weight: 700;
 }
 
 // Contact
@@ -368,28 +427,6 @@
   text-decoration-thickness: 0.07em;
   text-underline-offset: 0.14em;
   text-decoration-skip-ink: none;
-}
-
-// Sign-off mirrors the wordmark: first word white, last word Ember.
-.why__sign span {
-  color: var(--accent);
-}
-
-// Headshot floats top-left of the story so the words wrap around it.
-.why__photo {
-  float: left;
-  width: clamp(104px, 28vw, 176px);
-  height: auto;
-  aspect-ratio: 1;
-  margin: 0.35rem 1.25rem 0.5rem 0;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  object-fit: cover;
-  shape-outside: circle(50%);
-}
-
-.why__sign {
-  clear: both;
 }
 
 // Contact form
