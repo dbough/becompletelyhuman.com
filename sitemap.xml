@@ -1,0 +1,12 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%} Home plus pages with coaching_page: true. Never add the unlinked pages, /connect/ or /qr/. {%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ "/" | absolute_url }}</loc></url>
+{%- assign listed = site.pages | where: "coaching_page", true | sort: "url" %}
+{%- for p in listed %}
+  <url><loc>{{ p.url | absolute_url }}</loc></url>
+{%- endfor %}
+</urlset>

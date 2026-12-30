@@ -5,6 +5,7 @@ description: >-
   Life coaching with Dan Bough: 8 one-on-one sessions over 16 weeks, built
   around where and who you want to be.
 permalink: /offerings/
+coaching_page: true
 ---
 {%- comment -%}
   Wording moved word for word from completelyhumancoaching.com/offerings/ (Dan,
@@ -110,7 +111,13 @@ permalink: /offerings/
 
       function choose(pkg) {
         select.value = pkg;
-        title.textContent = "Request: " + pkg;
+        /* The first word stays whole, so "8-Session" never splits at its hyphen. */
+        var words = pkg.split(" ");
+        var first = document.createElement("span");
+        first.style.whiteSpace = "nowrap";
+        first.textContent = words.shift();
+        title.textContent = "Request: ";
+        title.append(first, words.length ? " " + words.join(" ") : "");
         form.elements["_subject"].value = "Coaching request: " + pkg;
       }
       document.querySelectorAll("[data-package]").forEach(function (b) {

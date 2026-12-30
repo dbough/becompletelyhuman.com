@@ -13,7 +13,7 @@ The homepage for Completely Human LLC. The site lives at **becompletelyhuman.com
 | Default accent, theme switcher on/off | `_config.yml` (`accent`, `theme_switcher`) |
 | Hero headline (pick 1, 2, or 3) and eyebrow | `_config.yml` (`hero`) |
 | Contact email | `_config.yml` (`email`) |
-| Offerings, Schedule, FAQ, Resources | `offerings/`, `schedule/`, `what-to-expect/`, `resources/` |
+| Offerings, Schedule, What to Expect, Resources | `offerings/`, `schedule/`, `what-to-expect/`, `resources/` |
 | /coaching/ (forwards to the homepage, keep it) | `coaching/index.html` |
 | Header / footer | `_includes/header.html`, `_includes/footer.html` |
 | Styles | `_sass/` (`_tokens.scss` holds the base colors) |
