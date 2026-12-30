@@ -1,0 +1,27 @@
+---
+layout: default
+title: Resources
+description: >-
+  Materials to support your coaching work, including the Wheel of Life.
+permalink: /resources/
+---
+{%- comment -%} Moved from completelyhumancoaching.com/resources/ (same path on purpose). The PDF is Dan's file, unchanged. {%- endcomment -%}
+<div class="pillar">
+
+  <section class="hero hero--logo" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      {% include hero-logo.html %}
+      <p class="eyebrow">Client resources</p>
+      <h1 id="hero-title" class="hero__title">Resources</h1>
+      <p class="hero__lede">Materials to support your coaching work. Open or download them as you need them.</p>
+      <div class="panel panel--narrow">
+        <h2 class="card__title">Wheel of Life</h2>
+        <p>A snapshot of where you are across nine life areas, and a useful starting point for reflection.</p>
+        <a class="btn btn--primary" href="{{ '/resources/wheel-of-life.pdf' | relative_url }}">Open the PDF</a>
+      </div>
+    </div>
+  </section>
+
+  {% include contact-form.html eyebrow="Coaching" topic="Coaching" email_subject="Coaching" %}
+
+</div>

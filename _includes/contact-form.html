@@ -8,11 +8,14 @@
                           "Let's talk." with no text under it (Dan, 2026-12-01).
     topic                 Topic preselected in the dropdown (default "Something else").
     email_subject         Subject for the mailto link under the form.
+    ask_org               true adds a required "Organization or venue" field (workshop).
   A ?topic= in the URL still overrides the preselected topic.
 {%- endcomment -%}
 {%- assign topic = include.topic | default: "Something else" -%}
 {%- assign topics = "Coaching,Something else" | split: "," -%}
 {%- comment -%} The unlinked pages (Tech Consulting, Content Creation, media kit) still offer their own topic on their own form. {%- endcomment -%}
+{%- assign booking = site.calendly -%}
+{%- if topic == "Tech Consulting" or topic == "Content Creation" -%}{%- assign booking = site.calendly_general -%}{%- endif -%}
 {%- unless topics contains topic -%}{%- assign topics = topics | unshift: topic -%}{%- endunless -%}
 <section class="section no-print" id="contact" aria-labelledby="contact-title">
   <div class="container">
@@ -39,6 +42,12 @@
               <label for="c-email">Email</label>
               <input id="c-email" name="email" type="email" autocomplete="email" required>
             </div>
+            {%- if include.ask_org %}
+            <div class="form-field form-field--full">
+              <label for="c-org">Organization or venue</label>
+              <input id="c-org" name="organization" type="text" autocomplete="organization" required>
+            </div>
+            {%- endif %}
             <div class="form-field form-field--full">
               <label for="c-topic">What can I help with?</label>
               <select id="c-topic" name="topic">
@@ -61,7 +70,7 @@
         <h3>Thanks, message sent.</h3>
         <p>I'll get back to you soon.</p>
       </div>
-      <p class="contact__address">Prefer email? <a href="mailto:{{ site.email }}{% if include.email_subject %}?subject={{ include.email_subject | uri_escape }}{% endif %}">{{ site.email }}</a>. Or <a href="{{ site.calendly }}">grab a time to talk</a>.</p>
+      <p class="contact__address">Prefer email? <a href="mailto:{{ site.email }}{% if include.email_subject %}?subject={{ include.email_subject | uri_escape }}{% endif %}">{{ site.email }}</a>. Or <a href="{{ booking }}">grab a time to talk</a>.</p>
       {%- else %}
       <a class="btn btn--primary btn--large" href="mailto:{{ site.email }}">Send an email</a>
       <p class="contact__address">or copy it: <span>{{ site.email }}</span></p>

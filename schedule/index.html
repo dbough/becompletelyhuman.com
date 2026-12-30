@@ -1,0 +1,37 @@
+---
+layout: default
+title: Schedule
+description: >-
+  Book a free 30 minute intro call, or your next coaching session if we're
+  already working together.
+permalink: /schedule/
+---
+{%- comment -%} Moved from completelyhumancoaching.com/schedule/ (same path on purpose). {%- endcomment -%}
+<div class="pillar">
+
+  <section class="hero hero--logo" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      {% include hero-logo.html %}
+      <p class="eyebrow">Book time</p>
+      <h1 id="hero-title" class="hero__title">Let's find a time.</h1>
+      <p class="hero__lede">Choose the option that fits where you are.</p>
+      <div class="split">
+        <div class="panel">
+          <h2 class="card__title">Intro call</h2>
+          <p class="panel__sub">30 minutes, free</p>
+          <p>Just a conversation to see if working together feels right.</p>
+          <a class="btn btn--primary" href="{{ site.calendly }}">Book an intro call</a>
+        </div>
+        <div class="panel">
+          <h2 class="card__title">Coaching session</h2>
+          <p class="panel__sub">45 minutes, current clients</p>
+          <p>Your regular session, if we're already working together.</p>
+          <a class="btn btn--outline" href="{{ site.calendly_client }}">Book a session</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include contact-form.html eyebrow="Coaching" topic="Coaching" email_subject="Coaching" %}
+
+</div>

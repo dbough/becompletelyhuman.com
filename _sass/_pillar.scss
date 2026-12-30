@@ -57,6 +57,12 @@
   margin-bottom: 1rem;
 }
 
+// A panel title that is an h2 (/schedule/, /resources/) reads like the h3 ones.
+.pillar .panel h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
 .pillar .panel--narrow {
   max-width: 760px;
   margin-inline: auto;
