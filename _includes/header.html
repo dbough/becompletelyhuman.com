@@ -6,10 +6,10 @@
   media kit are still live but unlinked. On phones the page links sit behind
   a menu (three-line) button.
 {%- endcomment -%}
-{%- assign contact_pages = "/,/coaching/,/schedule/,/resources/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
+{%- assign contact_pages = "/,/coaching/,/offerings/,/schedule/,/what-to-expect/,/resources/,/content-creation/,/media-kit/,/tech-consulting/" | split: "," -%}
 {%- comment -%} Pages whose hero shows the big logo (_includes/hero-logo.html). On these, the header mark stays hidden until that logo scrolls away. {%- endcomment -%}
-{%- assign hero_logo_pages = "/,/coaching/,/schedule/,/resources/,/content-creation/,/tech-consulting/" | split: "," -%}
-{%- assign coaching_pages = "/coaching/,/schedule/,/resources/" | split: "," -%}
+{%- assign hero_logo_pages = "/,/coaching/,/offerings/,/schedule/,/what-to-expect/,/resources/,/content-creation/,/tech-consulting/" | split: "," -%}
+{%- assign coaching_pages = "/coaching/,/offerings/,/schedule/,/what-to-expect/,/resources/" | split: "," -%}
 {%- if contact_pages contains page.url -%}{%- assign contact_href = "#contact" -%}{%- else -%}{%- assign contact_href = "/#contact" -%}{%- endif -%}
 {%- if page.url == "/" -%}{%- assign about_href = "#why" -%}{%- else -%}{%- assign about_href = "/#why" -%}{%- endif -%}
 <header class="site-header{% if hero_logo_pages contains page.url %} site-header--hero-logo{% endif %}" data-site-header>
@@ -22,13 +22,24 @@
     <nav class="site-nav" aria-label="Main" data-nav>
       <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-nav-toggle><svg class="site-nav__icon site-nav__icon--open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="site-nav__icon site-nav__icon--close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="site-nav__menu" id="site-menu">
-        <a class="site-nav__link" href="{{ '/coaching/' | relative_url }}"{% if coaching_pages contains page.url %} aria-current="page"{% endif %}>Coaching</a>
+        <a class="site-nav__link" href="{{ '/coaching/' | relative_url }}"{% if page.url == '/coaching/' %} aria-current="page"{% elsif coaching_pages contains page.url %} aria-current="true"{% endif %}>Coaching</a>
         <a class="site-nav__link" href="{{ about_href }}">About</a>
       </div>
       <a class="btn btn--outline btn--small" href="{{ contact_href }}">Contact</a>
     </nav>
   </div>
 </header>
+{%- if coaching_pages contains page.url %}
+{%- comment -%} Tabs for the coaching pages, same order as the old coaching site's menu. {%- endcomment %}
+<nav class="tabs no-print" aria-label="Coaching pages">
+  <div class="container tabs__inner">
+    {%- assign tabs = "Overview|/coaching/,Offerings|/offerings/,Schedule|/schedule/,FAQ|/what-to-expect/,Resources|/resources/" | split: "," -%}
+    {%- for t in tabs -%}{%- assign tab = t | split: "|" %}
+    <a class="tabs__link" href="{{ tab[1] | relative_url }}"{% if page.url == tab[1] %} aria-current="page"{% endif %}>{{ tab[0] }}</a>
+    {%- endfor %}
+  </div>
+</nav>
+{%- endif %}
 <script>
   /* Phone menu: the Menu button shows and hides the page links. */
   (function () {

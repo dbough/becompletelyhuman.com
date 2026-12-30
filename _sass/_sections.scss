@@ -409,7 +409,8 @@
   }
 }
 
-.contact .form-field {
+.contact .form-field,
+.request .form-field {
   label {
     display: block;
     margin-bottom: 0.35rem;
@@ -446,7 +447,8 @@
   }
 }
 
-.contact .form-honeypot {
+.contact .form-honeypot,
+.request .form-honeypot {
   position: absolute;
   left: -9999px;
 }

@@ -2,26 +2,45 @@
 layout: default
 title: Resources
 description: >-
-  Materials to support your coaching work, including the Wheel of Life.
+  Client resources from Completely Human.
 permalink: /resources/
+noindex: true
 ---
-{%- comment -%} Moved from completelyhumancoaching.com/resources/ (same path on purpose). The PDF is Dan's file, unchanged. {%- endcomment -%}
+{%- comment -%}
+  Wording moved word for word from completelyhumancoaching.com/resources/ (Dan,
+  2026-12-30: "exactly as is"), em dashes included. Same address on purpose.
+{%- endcomment -%}
 <div class="pillar">
 
   <section class="hero hero--logo" aria-labelledby="hero-title">
     <div class="container hero__inner">
       {% include hero-logo.html %}
-      <p class="eyebrow">Client resources</p>
+      <p class="eyebrow">Client Resources</p>
       <h1 id="hero-title" class="hero__title">Resources</h1>
-      <p class="hero__lede">Materials to support your coaching work. Open or download them as you need them.</p>
+      <p class="hero__lede">Materials to support your coaching work. Download or open any of these as you need them.</p>
       <div class="panel panel--narrow">
-        <h2 class="card__title">Wheel of Life</h2>
-        <p>A snapshot of where you are across nine life areas, and a useful starting point for reflection.</p>
-        <a class="btn btn--primary" href="{{ '/resources/wheel-of-life.pdf' | relative_url }}">Open the PDF</a>
+        <h2>Wheel of Life</h2>
+        <p>A snapshot of where you are across eight life areas — a useful starting point for reflection.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--outline" data-copy="{{ '/resources/wheel-of-life.pdf' | absolute_url }}">Copy link</button>
+          <a class="btn btn--primary" href="{{ '/resources/wheel-of-life.pdf' | relative_url }}" target="_blank" rel="noopener">Download</a>
+        </div>
       </div>
     </div>
   </section>
 
   {% include contact-form.html eyebrow="Coaching" topic="Coaching" email_subject="Coaching" %}
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      var label = b.textContent;
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+          b.textContent = "Copied!";
+          setTimeout(function () { b.textContent = label; }, 2000);
+        });
+      });
+    });
+  </script>
 
 </div>
