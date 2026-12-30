@@ -16,7 +16,8 @@
 - name: Stuck
   icon: wrench
   description: >-
-    You know something needs to change, or you keep hitting the same wall.
+    You keep hitting the same wall, or something is missing even when things
+    look fine on paper.
     I help you figure out what's in the way and start moving again.
 
 - name: Starting something new
