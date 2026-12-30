@@ -1,17 +1,23 @@
-// Coaching pages (home, Offerings, Schedule, FAQ, Resources): everything lines
-// up on the left edge of the container (Dan, 2026-12-30: "Too much
-// centering"). Text sections put the heading in the left column and the
-// content in the right one, so wide screens don't leave half the page empty.
+// Coaching pages (home, Offerings, Schedule, FAQ, Resources): the content sits
+// in one column centered on the page, and the text inside it is left-aligned
+// (Dan, 2026-12-30: "the content should be centered, but the text should be
+// left aligned where it makes sense"). Everything in the column shares the same
+// left and right edges. The home hero is wider, for the photo.
 // The unlinked pages (Tech Consulting, Content Creation, media kit) keep their
 // own centered layout.
-$wide: 861px;
+$column: 760px;
 
 .coach {
+  .hero--page > .container,
+  .section > .container {
+    max-width: calc(#{$column} + 2 * var(--gutter));
+  }
+
   .hero,
   .section__header,
-  .prose--center,
-  .contact__thanks,
-  .contact {
+  .note,
+  .contact,
+  .contact__thanks {
     text-align: left;
   }
 
@@ -21,11 +27,16 @@ $wide: 861px;
   .note,
   .prose,
   .story,
+  .faq,
   .split,
   .steps,
   .offers,
   .panel--narrow,
+  .contact,
+  .contact__form,
+  .contact__thanks,
   .contact p:not(.eyebrow) {
+    max-width: none;
     margin-inline: 0;
   }
 
@@ -33,72 +44,45 @@ $wide: 861px;
     justify-content: flex-start;
   }
 
-  .note {
-    text-align: left;
-  }
-
   .hero--page .hero__title {
     max-width: 22ch;
   }
 
-  // The glow follows the words.
-  .hero--page::before {
-    inset: -40% 30% auto -30%;
+  // A short closing call to action reads better centered.
+  .section--cta {
+    .section__header,
+    .prose--center {
+      text-align: center;
+    }
+
+    .section__header {
+      margin-bottom: 1.25rem;
+    }
   }
 
-  .split {
-    max-width: none;
+  // "Who it's for" cards: stacked rows, icon beside the text, so they keep to
+  // the column.
+  .card-grid {
+    display: grid;
+    gap: 1rem;
   }
 
-  .hero .split {
-    max-width: 860px;
+  .card__text {
+    margin: 0;
   }
 }
 
-@media (min-width: $wide) {
-  .coach .container--side {
+@media (min-width: 560px) {
+  .coach .card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    column-gap: 4rem;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.25rem;
     align-items: start;
-
-    > * {
-      grid-column: 2;
-      max-width: none;
-    }
-
-    > .section__header {
-      grid-column: 1;
-      margin-bottom: 0;
-    }
   }
 
-  // Contact: heading and email line on the left, form on the right.
-  .coach .contact {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: 4rem;
-    max-width: none;
-
-    > .eyebrow,
-    > h2,
-    > .contact__address {
-      grid-column: 1;
-    }
-
-    > .contact__address {
-      grid-row: 3;
-      margin-top: 0;
-    }
-
-    > .contact__form,
-    > .contact__thanks {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      width: 100%;
-      max-width: none;
-    }
+  .coach .card__icon {
+    grid-row: 1 / span 2;
+    margin: 0;
   }
 }
 
@@ -117,9 +101,4 @@ $wide: 861px;
   .coach .hero__name {
     margin-top: 0;
   }
-}
-
-body:has(.coach) .site-footer__inner {
-  align-items: flex-start;
-  text-align: left;
 }
