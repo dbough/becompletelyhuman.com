@@ -1,7 +1,8 @@
 {%- comment -%}
   The whole coaching pitch on one page (Dan, 2026-12-30: the site is all
-  about coaching). Order: hero, How I can help, The work, a session, fit,
-  how it starts, contact form. /coaching/ forwards here. Dan's story (About)
+  about coaching). Order: hero, How I can help, The work, fit, contact
+  form. "What a session feels like" and "How it starts" came off the same day
+  at Dan's request; they're in git at a014983. /coaching/ forwards here. Dan's story (About)
   came off on 2026-12-30 at Dan's request; it's in git at 0c8125b.
 {%- endcomment -%}
 {%- assign headline_index = site.hero.pick | minus: 1 -%}
@@ -18,8 +19,8 @@
         way.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ site.calendly }}">Book a free intro call &rarr;</a>
-        <a class="btn btn--outline" href="#what">See how I can help<span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="btn" href="{{ site.calendly }}">Book a free intro call &rarr;</a>
+        <a class="btn" href="#what">See how I can help<span aria-hidden="true">&nbsp;↓</span></a>
       </div>
     </div>
     <figure class="hero__figure">
@@ -41,6 +42,11 @@
         I help people find fulfillment in their lives. The work is real, and
         it's often uncomfortable. We go at your pace, sit with what's hard,
         and do it without pretending to be anything other than human.
+      </p>
+      <p>
+        I'm a husband, a girl dad, a cancer survivor, and a person of faith. I
+        listen well, ask questions that matter, and genuinely care about the
+        people I sit with.
       </p>
     </header>
 
@@ -77,39 +83,7 @@
   </div>
 </section>
 
-<section class="section section--band" id="session" aria-labelledby="session-title">
-  <div class="container">
-    <header class="section__header">
-      <p class="eyebrow">What a session feels like</p>
-      <h2 id="session-title">Less advice. More clarity.</h2>
-    </header>
-    <div class="why__body story">
-      <p>
-        Sessions are one on one with me. Bring whatever is on your mind,
-        even if it's still a mess. We go at your pace.
-      </p>
-      <p>
-        I'm a husband, a girl dad, a cancer survivor, and a person of faith. I
-        listen well, ask questions that matter, and genuinely care about the
-        people I sit with.
-      </p>
-      <p>
-        I don't hand you a plan or tell you what to do. I slow things down,
-        ask better questions, and stay with you until something shifts.
-        Sometimes you leave with something to try. Sometimes you just said
-        the thing out loud for the first time. Next time, you share what
-        you learned.
-      </p>
-      <p>
-        A typical engagement is 8 sessions over 16 weeks, 45 minutes every
-        two weeks. The aim is that you notice a real shift by the end.
-      </p>
-      <p><a href="{{ '/what-to-expect/' | relative_url }}">See what to expect when working with me</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="fit" aria-labelledby="fit-title">
+<section class="section section--band" id="fit" aria-labelledby="fit-title">
   <div class="container">
     <header class="section__header">
       <p class="eyebrow">Fit</p>
@@ -133,34 +107,6 @@
           <li>You're looking for therapy or mental health treatment. Coaching isn't that.</li>
         </ul>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--band" id="start" aria-labelledby="start-title">
-  <div class="container">
-    <header class="section__header">
-      <p class="eyebrow">How it starts</p>
-      <h2 id="start-title">Three steps, no pressure.</h2>
-    </header>
-
-    <ol class="steps">
-      <li>
-        <h3>A free 30-minute call</h3>
-        <p>No commitment, no agenda. Share what's going on and see whether it feels like a fit. <a class="nowrap" href="{{ '/schedule/' | relative_url }}">Find a time</a></p>
-      </li>
-      <li>
-        <h3>Pick what fits</h3>
-        <p>Usually that's the 8-session engagement. If it doesn't fit, we figure out something that does. <a class="nowrap" href="{{ '/offerings/' | relative_url }}">See the offerings</a></p>
-      </li>
-      <li>
-        <h3>Do the work</h3>
-        <p>Sessions are where we think it through. The change happens in the days between.</p>
-      </li>
-    </ol>
-
-    <div class="hero__actions section__actions">
-      <a class="btn btn--primary" href="{{ site.calendly }}">Book a free intro call &rarr;</a>
     </div>
   </div>
 </section>

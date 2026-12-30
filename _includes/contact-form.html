@@ -61,7 +61,7 @@
             </div>
           </div>
 
-          <button class="btn btn--primary btn--large btn--block" type="submit">Send message</button>
+          <button class="btn" type="submit">Send message</button>
           <p class="contact__status" role="status" aria-live="polite" data-status></p>
         </form>
       </div>
@@ -71,7 +71,7 @@
       </div>
       <p class="contact__address">Prefer email? <a href="mailto:{{ site.email }}{% if include.email_subject %}?subject={{ include.email_subject | uri_escape }}{% endif %}">{{ site.email }}</a>. Or <a href="{{ booking }}">grab a time to talk</a>.</p>
       {%- else %}
-      <a class="btn btn--primary btn--large" href="mailto:{{ site.email }}">Send an email</a>
+      <a class="btn" href="mailto:{{ site.email }}">Send an email</a>
       <p class="contact__address">or copy it: <span>{{ site.email }}</span></p>
       {%- endif %}
     </div>

@@ -48,6 +48,20 @@ $column: 760px;
     max-width: 22ch;
   }
 
+  // A page that opens on its content instead of a hero (Offerings).
+  .section--top {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 0;
+
+    .section__header {
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      margin-bottom: 0;
+      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+    }
+  }
+
   // A short closing call to action reads better centered.
   .section--cta {
     .section__header,

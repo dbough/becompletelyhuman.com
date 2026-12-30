@@ -16,61 +16,32 @@
   white-space: nowrap;
 }
 
-// Buttons
+// Buttons: one style everywhere, the Contact button in the header (Dan,
+// 2026-12-30: "Make them all look like the Contact button in the nav menu").
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.8rem 1.5rem;
-  border: 2px solid transparent;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 2px solid var(--accent);
   border-radius: var(--radius-sm);
+  color: var(--heading);
   font: inherit;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn--primary {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.btn--primary:hover {
-  background: var(--accent-hi);
-  color: var(--on-accent);
-}
-
-.btn--outline {
-  background: transparent;
-  border-color: var(--accent);
-  color: var(--heading);
-}
-
-.btn--outline:hover {
   background: var(--accent-tint);
   color: var(--heading);
-}
-
-.btn--small {
-  min-height: 40px;
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
-}
-
-.btn--large {
-  min-height: 56px;
-  padding: 1rem 1.75rem;
-  font-size: 1.05rem;
-  overflow-wrap: anywhere;
+  transform: translateY(-1px);
 }
 
 // Category cards

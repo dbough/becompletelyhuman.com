@@ -364,11 +364,6 @@
 
 .connect__save {
   margin-bottom: calc(var(--gap) * 1.2);
-  color: #ffffff;
-}
-
-.connect__save:hover {
-  color: #ffffff;
 }
 
 .connect__links {
@@ -520,9 +515,4 @@
 
 .contact .contact__address a:hover {
   color: var(--accent);
-}
-
-.contact .btn--block {
-  display: block;
-  width: 100%;
 }
