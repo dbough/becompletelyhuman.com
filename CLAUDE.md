@@ -6,7 +6,7 @@ Jekyll 4 site on GitHub Pages (deployed by `.github/workflows/pages.yml`). Full 
 - "The entire site feels disjointed. Lets make it all about coaching, move navs up to the nav area, etc." There is one home page and no separate coaching page. If Dan adds more brands, coaching can move to its own page or site again.
 - Home (`_includes/home.html`) order: hero, How I can help (`#what`, the three cards), The work (`#work`), What a session feels like (`#session`), Fit (`#fit`), How it starts (`#start`), contact form.
 - Home hero (Dan, 2026-12-30, "shows my picture like completelyhumancoaching.com"): words left, round headshot right with "Dan Bough" and "Co-Active Coach (CAP)" (Credly link) under it; on phones the photo sits on top, smaller (`.hero--photo`). Buttons "Book a free intro call" and "See how I can help ↓". No big logo; the header mark always shows.
-- No About section or menu link (Dan, 2026-12-30: "doesn't make sense anymore. Remove it."). The story text is in git at 0c8125b. Do not add it back unless he asks.
+- No About section or menu link (Dan, 2026-12-30: "doesn't make sense anymore. Remove it."). The story text is in git at 0c8125b. Do not add it back unless he asks. One paragraph came back the same day with his yes: "I'm a husband, a girl dad, a cancer survivor, and a person of faith...", in What a session feels like.
 - `/coaching/` only forwards to the home page. Keep it: the Wheel of Life QR code and links Dan has shared open it.
 - One menu, no second row: Offerings, Schedule, FAQ (`/what-to-expect/`), Resources, and the Contact button. The logo goes home.
 - No coaching page has the big hero logo. Offerings, Schedule, FAQ and Resources use the shorter `.hero--page`.
